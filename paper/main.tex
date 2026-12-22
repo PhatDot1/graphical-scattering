@@ -1,0 +1,542 @@
+% Category: math.AG (secondary math.CO, hep-th)
+% Self-contained LaTeX source. References are embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{ML degrees of graphical scattering equations: inequalities, 3-trees, joins, and minimal kinematics}
+\author{Patrick S J Loughran}
+\date{22 December 2026}
+\hypersetup{pdfauthor={Patrick S J Loughran},pdfsubject={Algebraic geometry and combinatorics},pdftitle={ML degrees of graphical scattering equations: inequalities, 3-trees, joins, and minimal kinematics}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\newcommand{\pf}{\textit{Proof.} }
+\newcommand{\fin}{\hfill$\square$\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\V}{\mathcal V}
+\newcommand{\M}{\mathcal M}
+\newcommand{\mus}{\mu^*}
+\newcommand{\Ns}{N^*}
+\pagestyle{myheadings}
+\markright{\small ML degrees of graphical scattering equations\hfill Patrick S J Loughran\quad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries ML degrees of graphical scattering equations:\\ inequalities, 3-trees, joins, and minimal kinematics\par}
+\medskip
+{\large Patrick S J Loughran\par}
+{\small 22 December 2026\par}
+\end{center}
+
+{\small\textbf{Abstract.} Betti, Borovik, Finkel, Sturmfels and Zacovic study the scattering equations of a graph $G$ on $n$ vertices and the number $\mu(G)$ of their solutions for generic kinematics. We prove two general inequalities, $\mu(G)\ge(\deg v-2)\,\mu(G-v)$ and $\mu(G)\ge\mu(G-e)+\mu(G/e)$ for an edge whose ends have two common neighbours, which are the graphical forms of the soft and collinear limits. We deduce that copious graphs of treewidth at most three have $\mu=1$, and that among graphs built from $K_4$ by adding vertices with at least three earlier neighbours, $\mu=1$ holds exactly for the $3$-trees. We show that their Conjecture 8.3, that every minimal kinematics graph has $3n-6$ edges, fails for inclusion-maximal graphs with $\mu=1$: there are three such graphs on $8$ vertices with $16$, $16$ and $15$ edges, visible in the data published with that paper, and three infinite families with $3n-8$, $3n-8$ and $3n-9$ edges. The other reading of the conjecture is true: we prove that a copious graph with $\mu=1$ has at most $3n-6$ edges, by combining Huh's description of varieties of maximum likelihood degree one with a bound of Cattani and Dickenstein on the dual defect of toric varieties. Equality holds exactly for the $3$-trees: a copious graph with $3n-6$ edges has $\mu=1$ if and only if it is a $3$-tree. The proof shows that the kinematic space splits into $n-3$ planes, each the kinematic space of a $K_4$, whose cross-ratios are birational coordinates on $\M_{0,n}$, and then uses the boundary of $\overline{\M}_{0,n}$. A census for $n\le9$ accompanies the paper; for $n=9$ its classification of $3{,}561$ graphs as not copious rests on a randomised test. We prove their Conjecture 8.7, that the bipyramid on $n$ vertices has $\mu=n-4$. For joins $G=A*B$ in which both factors have an edge, or one is independent and the other connected with an edge, we show that their very affine variety $M_G$ is the space $M_{0,G}$ of Fry and Yang; with Yang's Euler characteristic formula this gives their Conjecture 7.1 for these joins, and every other join fails a hypothesis of that conjecture.\par}
+
+\section*{1\quad Introduction and results}
+The scattering equations of Cachazo, He and Yuan [3] are the critical equations of the potential $\sum_{i<j}s_{ij}\log(x_i-x_j)$ on the moduli space $\M_{0,n}$ of $n$ distinct points on $\PP^1$ modulo $\mathrm{PGL}_2$. In [1] the Mandelstam invariants $s_{ij}$ are restricted to the edges of a graph $G$ on $n$ vertices. The \emph{kinematic space} $\K_G$ consists of the weights $s=(s_{ij})_{ij\in G}$ with momentum conservation $\sum_{j\sim i}s_{ij}=0$ at every vertex, and the \emph{graphical scattering equations} are the critical equations of
+\[ L_G(x)=\sum_{ij\in G}s_{ij}\log(x_i-x_j) \]
+on $\M_{0,n}$. For a \emph{copious} graph [1, Section 3] the number of critical points for generic $s\in\K_G$ is a positive integer $\mu(G)$, the ML degree; $\mu(K_n)=(n-3)!$. We write $|G|$ for the number of edges, $G-v$ and $G-e$ for deletions, $G/e$ for the simple graph obtained by contracting $e$, and put $\mu(H)=0$ if $H$ is not copious. Precise conventions are in Section 2.
+
+\textbf{General inequalities.}
+
+\textbf{Theorem A} (soft inequality). \emph{Let $G$ be copious and $v$ a vertex. Then $\mu(G)\ge(\deg v-2)\,\mu(G-v)$.}
+
+\textbf{Theorem B} (collinear inequality). \emph{Let $G$ be copious on $n\ge5$ vertices and $e$ an edge whose endpoints have at least two common neighbours. Then $\mu(G)\ge\mu(G-e)+\mu(G/e)$.}
+
+For the complete graph, Theorem A holds with equality, $(n-3)!=(n-3)\cdot(n-4)!$; this is the soft-limit count of [3]. Theorem B can fail when the endpoints have fewer than two common neighbours (Section 4). Both theorems are proved in a form that also covers graphs that are not copious (Theorems 4.1 and 4.2).
+
+\textbf{$3$-trees.} A \emph{$3$-tree} is $K_4$ or a graph obtained from a $3$-tree by adding a vertex joined to the three vertices of a triangle. It has $3n-6$ edges. A graph has treewidth at most $3$ if and only if it is a subgraph of a $3$-tree. A \emph{trilateration order} of $G$ is an ordering $v_1,\dots,v_n$ of the vertices such that $v_1,\dots,v_4$ induce $K_4$ and every $v_k$, $k\ge5$, has $d_k\ge3$ neighbours among $v_1,\dots,v_{k-1}$. A graph with such an order is a \emph{trilateration graph}; it has $6+\sum_kd_k\ge3n-6$ edges.
+
+\textbf{Theorem C.} \emph{Every copious graph of treewidth at most $3$ has $\mu=1$.}
+
+\textbf{Theorem D.} \emph{Let $G$ be a trilateration graph with back-degrees $d_5,\dots,d_n$. Then $G$ is copious and $\mu(G)\ge\prod_{k}(d_k-2)$. Moreover $\mu(G)=1$ if and only if $G$ is a $3$-tree.}
+
+Theorem C and one direction of Theorem D contain the result of Early, Pfister and Sturmfels [4, Theorem 1.4] that the cone over a $2$-tree has one critical point; neither needs a universal vertex. The converse of Theorem C fails: the graphs of Theorem F below have $\mu=1$ and treewidth $4$.
+
+\textbf{Minimal kinematics.} Section 8 of [1] discusses the copious graphs with $\mu(G)=1$: ``If the edge set of $G$ is inclusion-maximal then this is a case of minimal kinematics [4].'' In [4], a set $T$ of pairs ``exhibits minimal kinematics for $\M_{0,n}$ if the function has exactly one critical point \dots\ and $T$ is inclusion-maximal with this property''; there every graph has a universal vertex. The paper [1] applies the term to a graph without a universal vertex [1, Example 8.2] and states:
+
+\textbf{Conjecture} [1, Conjecture 8.3]. \emph{Every minimal kinematics graph on $[n]$ has $3n-6$ edges.}
+
+No formal definition for graphs without a universal vertex is given in [1]. There are two readings.
+
+\emph{Inclusion reading.} A minimal kinematics graph is a copious graph $G$ with $\mu(G)=1$ such that no graph on the same vertex set that properly contains $G$ is copious with ML degree $1$. This is what the quoted sentences say.
+
+\emph{Edge-bound reading.} ``Maximal'' means ``with the largest number of edges''. The conjecture then says: a copious graph with $\mu(G)=1$ has at most $3n-6$ edges. The count in [1, Section 8], which lists the fifteen graphs with $18$ edges and $\mu=1$ for $n=8$, suggests that this is what the authors had in view.
+
+\textbf{Theorem E.} \emph{Under the inclusion reading the conjecture is false. The following graphs on $\{0,\dots,7\}$ are copious with $\mu=1$, and every proper supergraph of each of them is copious with $\mu\ge2$. They have $16$, $16$ and $15$ edges, whereas $3n-6=18$.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[$F_4$:] \emph{the complete bipartite graph with parts $\{0,1,2\}$ and $\{3,4,5,6\}$, the edge $34$, and a vertex $7$ joined to $0$, $3$, $4$.}
+\item[$A_2$:] \emph{the complete graph on $\{0,\dots,4\}$ without the edge $01$, a vertex $5$ joined to $2$, and vertices $6$, $7$ each joined to $5$, $0$, $1$.}
+\item[$C_2$:] \emph{the triangle $012$, vertices $3$, $4$, $5$ joined to $\{0,1\}$, $\{0,2\}$, $\{1,2\}$ respectively, and vertices $6$, $7$ each joined to $3$, $4$, $5$.}
+\end{itemize}
+
+\textbf{Theorem F.} \emph{For $t\ge4$ let $F_t$ be the complete bipartite graph with parts $\{0,1,2\}$ and $Q$, $|Q|=t$, together with one edge $qq'$ inside $Q$ and a vertex joined to $0$, $q$, $q'$. For $m\ge2$ let $A_m$ and $C_m$ be obtained from $A_2$ and $C_2$ by replacing the two vertices $6$, $7$ by $m$ pairwise non-adjacent vertices with the same neighbourhood. Then $F_t$, $A_m$, $C_m$ are copious with $\mu=1$ and every proper supergraph of each is copious with $\mu\ge2$. They have $n=t+4$, $m+6$, $m+6$ vertices and $3n-8$, $3n-8$, $3n-9$ edges.}
+
+The graphs $F_4$, $A_2$, $C_2$ are rows $160$, $149$, $273$ of the file \texttt{Data8.csv} of [2], each with ML degree $1$; their $37$ one-edge extensions are all listed there with ML degrees between $2$ and $8$ (Table 1). So Theorem E can be read off from the published data. Our proofs do not use the published values.
+
+The edge-bound reading is true.
+
+\textbf{Theorem R} (edge bound). \emph{Let $G$ be a copious graph on $n$ vertices with $\mu(G)=1$. Then $\dim\K_G\le2(n-3)$. So $G$ has at most $3n-6$ edges, and at most $3n-7$ if it is bipartite.}
+
+Equivalently, a copious graph with at least $3n-5$ edges has $\mu\ge2$. The proof does not use Theorems A--D. It rests on a bound for varieties of maximum likelihood degree one (Corollary 6.5): such a variety in a torus of dimension $r$, not contained in a translate of a proper subtorus, has dimension at least $r/2$. This bound is due to Cattani and Dickenstein [14, Proposition 4.17], in the language of dual defect; the application to graphs is new. The equality case is as Theorem D suggests:
+
+\textbf{Theorem S} (equality). \emph{A copious graph on $n$ vertices with $\mu(G)=1$ and $3n-6$ edges is a $3$-tree. So a copious graph with $3n-6$ edges has $\mu=1$ if and only if it is a $3$-tree.}
+
+The proof (Section 6.2) starts from the case of equality in the proof of Lemma 6.4: the space $\K_G$ splits into $n-3$ planes on which the scattering forms are pairwise proportional. A residue computation identifies each plane with the kinematic space of a $K_4$ in $G$, and $\mu=1$ makes the $n-3$ cross-ratios birational coordinates on $\M_{0,n}$. The boundary divisors of $\overline{\M}_{0,n}$ that map onto coordinate divisors then allow an induction on $n$.
+
+Call a copious graph a \emph{seed} if no vertex deletion $G-v$ is copious.
+
+\textbf{Theorem G} (reduction). \emph{If $G$ is copious with $\mu(G)=1$ and $G-v$ is copious, then $\deg v=3$ and $\mu(G-v)=1$. Consequently a seed $S\ne K_4$ with $\mu(S)=1$ has at most $3|V(S)|-7$ edges.}
+
+Theorem S agrees with the table of [2] for $n\le8$ and with the census of Section 8 for $n=9$. The census has one limit, stated there: the classification of $3{,}561$ graphs on $9$ vertices as not copious is by a randomised test. Theorems R and S do not depend on the census.
+
+\textbf{Bipyramids and joins.} The \emph{join} $A*B$ of graphs on disjoint vertex sets has all edges of $A$ and $B$ and every edge between them. Let $M_G$ be the very affine variety of [1, Section 5], the closure of the image of $\M_{0,n}$ under the generalized cross-ratios of $G$. Call a configuration of $n$ points on $\PP^1$ \emph{proper} for $G$ if $x_i\ne x_j$ for every edge $ij$. The space of proper configurations modulo $\mathrm{PGL}_2$ is the open part $M_{0,G}$ of the moduli space of graphically stable curves of Fry [8], studied by Yang [5]. Write $\pi_G(s)$ for the number of partitions of the vertex set into $s$ independent sets. Yang [5, Corollary F and Proposition 3.32] proves
+\begin{equation}\tag{$*$}
+ \chi(M_{0,G})=\sum_{s=3}^{n}(-1)^{s-3}(s-3)!\,\pi_G(s)
+\end{equation}
+for every non-bipartite graph $G$, and notes [5, Section 3.3.5] that Conjecture 7.1 of [1], which states that $\mu(G)$ is the absolute value of the right-hand side when $G$ is copious and topologically copious with $M_G$ smooth, follows whenever $M_G\cong M_{0,G}$; this is known for graphs with a universal vertex [1, Remark 7.6]. We do not claim $(*)$. Our contribution is the isomorphism for joins.
+
+\textbf{Theorem H} [1, Conjecture 8.7]. \emph{The bipyramid on $n\ge5$ vertices has exactly $n-4$ critical points for generic kinematics. For $n\ge6$ it is copious and $\mu=n-4$.}
+
+\textbf{Theorem I.} \emph{Let $G=A*B$, where either (i) $A$ and $B$ both contain an edge, or (ii) $B$ has no edge and $A$ is connected with an edge. Then the map $\M_{0,n}\to M_G$ extends to an isomorphism $M_{0,G}\cong M_G$. In particular $M_G$ is smooth and $G$ is topologically copious, and the number of critical points of $L_G$ on $\M_{0,n}$ for generic $s\in\K_G$ is the absolute value of the right-hand side of $(*)$.}
+
+Copiousness is not assumed in Theorem I, and the number may be zero, as for $K_2*kK_1$ with $k\ge2$.
+
+\textbf{Proposition J.} \emph{Let $G=A*B$ be a join not covered by Theorem I, up to exchanging $A$ and $B$. Then $G$ fails a hypothesis of [1, Conjecture 7.1]: either $M_G$ is singular, or $\M_{0,n}\to M_G$ is not injective, or there is no critical point for generic kinematics, or $G$ has a vertex of degree at most two.}
+
+So for a join either $(*)$ computes the number of critical points or a hypothesis of Conjecture 7.1 fails. In the latter case the formula can fail; it holds for $17$ of the $21$ such joins in the data of [2].
+
+\textbf{Prior work.} The degree of a map $\overline{\M}_{0,n}\to(\PP^1)^{n-3}$ given by $n-3$ cross-ratios is a \emph{cross-ratio degree}. Silversmith [18, 19] bounds these degrees by counts of perfect matchings and computes them for families indexed by triangulations of a polygon; Brakensiek, Eur, Larson and Li [20] characterise when they are positive. Section 6.2 concerns degree one: Theorem 6.12 classifies the families of degree one whose kinematic spaces span the kinematic space of the union graph. The Euler characteristic formula $(*)$ and the class of $M_{0,G}$ in the Grothendieck ring are due to Yang [5]; for graphs with a universal vertex see also [1, Theorem 7.7] and Reinke and Silversmith [9]. Theorem I supplies the identification $M_G\cong M_{0,G}$ beyond a universal vertex, a step in the programme stated in [5, Section 3.3.5]. Minimal kinematics for graphs with a universal vertex is the subject of [4]. The dimension bound behind Theorem R is due to Cattani and Dickenstein [14]. We found no earlier statement of Theorems A--H or R; the search is described in the accompanying files.
+
+\section*{2\quad Conventions}
+\textbf{2.1 Equations.} Let $G$ be a graph on a vertex set $V$ with $n\ge4$ elements. For $s\in\K_G$ put $F_i(s,x)=\partial L_G/\partial x_i=\sum_{j\sim i}s_{ij}/(x_i-x_j)$. Then $\sum_iF_i=\sum_ix_iF_i=\sum_ix_i^2F_i=0$. Fix three \emph{gauge vertices} $g$ and distinct finite values $x_g$. The critical points of $L_G(s)$ on $\M_{0,n}$ are the solutions of $F_i=0$, $i\notin g$, in the unknowns $x_i$, $i\notin g$, with all coordinates distinct. A solution is \emph{nondegenerate} if the Jacobian matrix $J=(\partial F_i/\partial x_j)_{i,j\notin g}$ is invertible; we also call $J$ the Hessian. This does not depend on the gauge: at a solution the rows of the full $n\times n$ matrix $DF$ indexed by $g$ are combinations of the others, and $\ker DF$ contains $(1)$, $(x_i)$, $(x_i^2)$, whose restrictions to the coordinates $g$ form an invertible Vandermonde matrix, so $J$ is invertible if and only if $\operatorname{rank}DF=n-3$. This rank is also unchanged under $\mathrm{PGL}_2$, because $L_G(gx)-L_G(x)$ is constant for $s\in\K_G$. The same Vandermonde argument shows that a solution of $F_i=0$, $i\notin g$, has $F_g=0$. Gauge charts are used only locally; all sets below are defined in $\K_G\times\M_{0,n}$.
+
+\textbf{2.2 The scattering correspondence.} Let $S_G(x)$ be the $2n\times|G|$ matrix of [1, Lemma 3.4]: the column of the edge $ij$ has entries $1$ in rows $i$, $j$ of the first block and $1/(x_i-x_j)$, $1/(x_j-x_i)$ in rows $i$, $j$ of the second block. Its kernel consists of the $s\in\K_G$ for which $x$ is critical. The first block is the unsigned incidence matrix, of rank $\kappa(G)=n-b(G)$ with $b(G)$ the number of bipartite components, so $\dim\K_G=|G|-n+b(G)$. The three relations give $\operatorname{rank}S_G(x)\le\kappa(G)+n-3$. The \emph{scattering correspondence} $\V_G$ is the set of pairs $(s,x)$ with $x\in\M_{0,n}$, $S_G(x)$ of its generic rank, and $S_G(x)s=0$. It is a vector bundle over an open subset of $\M_{0,n}$, hence irreducible. The matroid of the columns of $S_G(x)$ for generic $x$ is the scattering matroid of [1], which is Kalai's hyperconnectivity matroid [7], [1, Remark 3.6].
+
+An edge $e$ is \emph{forced zero} if $s_e=0$ on all of $\K_G$; equivalently $b(G-e)=b(G)+1$.
+
+\textbf{2.3 Counts.} Let $Z^\circ(G)\subset\K_G\times\M_{0,n}$ be the set of pairs $(s,x)$ with $x$ a nondegenerate solution. It is smooth of dimension $\dim\K_G$ and \'etale over $\K_G$. A component of $Z^\circ(G)$ is \emph{main} if its image in $\M_{0,n}$ is dense. We define
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $N(G)\in\{0,1,\dots,\infty\}$, the number of critical points of $L_G(s)$ on $\M_{0,n}$ for generic $s\in\K_G$;
+\item $\Ns(G)$, the number of points of $Z^\circ(G)$ over a generic $s$;
+\item $\mus(G)$, the number of those lying on main components.
+\end{itemize}
+Thus $\mus\le\Ns\le N$. Upper bounds in this paper are proved for $N$ and lower bounds for $\mus$.
+
+\textbf{Lemma 2.1.} \emph{There is at most one main component of $Z^\circ(G)$; it is a dense open subset of $\V_G$, and every non-main component lies over the closed set where $S_G(x)$ drops rank. Every point $(s,x)$ of $Z^\circ(G)$ at which $S_G(x)$ has rank $\kappa(G)+n-3$ lies on the main component. If $\mus(G)\ge1$ then $\V_G\to\K_G$ is dominant and generically finite of degree $\mus(G)$. $G$ is copious in the sense of [1, Definition 3.8] if and only if $\mus(G)\ge1$ and no edge is forced zero, and then $\mu(G)=\mus(G)$.}
+
+\pf Let $U\subseteq\M_{0,n}$ be the dense open set where $S_G(x)$ has its generic rank $\rho$, and $B=\{(s,x):x\in U,\ S_G(x)s=0\}$, a vector bundle over $U$, irreducible of dimension $n-3+|G|-\rho\ge\dim\K_G$, with closure $\V_G$. If a component $C$ of $Z^\circ(G)$ meets $\K_G\times U$, then $C\cap(\K_G\times U)$ is a non-empty open subset of $B$. So $\dim B=\dim\K_G$, $\rho=\kappa(G)+n-3$, and $C$ is the only such component, since two non-empty open subsets of $B$ meet. A main component meets $\K_G\times U$; this gives the first two sentences, and a point of rank $\kappa(G)+n-3$ has $x\in U$. If $\mus(G)\ge1$ the main component $C$ is dense in $\V_G$ and \'etale over $\K_G$, and $\V_G\setminus C$ is a proper closed subset of $\V_G$, which does not dominate $\K_G$.
+
+Let $G$ be copious in the sense of [1, Definition 3.8]. By [1, Theorem 3.9] the map $\V_G\to\K_G$ is dominant and generically finite of degree $\mu(G)$, so $\dim B=\dim\K_G$ and $B\to\K_G$ is \'etale on a dense open subset $B^\circ$. The kernel of the tangent map of the projection at a point of $B$ is $\ker J$, so $B^\circ\subseteq Z^\circ(G)$; it is irreducible and dominates $\M_{0,n}$, so it lies in a main component and $\mus(G)=\mu(G)\ge1$. A forced-zero edge is a coloop of the scattering matroid, because $\ker S_G(x)\subseteq\K_G$, and [1, (17)] excludes coloops. Conversely let $\mus(G)\ge1$ with no forced-zero edge. Then $\rho=\kappa(G)+n-3$, and the kernels of $S_G(x)$, $x\in U$, span $\K_G$ by dominance, which is [1, (18)]. If an edge $e$ were a coloop of the scattering matroid, then $s_e=0$ on $B$, hence on $\K_G$ by dominance. So [1, (17)] holds and $G$ is copious. \fin
+
+\textbf{Remark} (forced-zero edges). The graph $K_{3,3}$ with one added edge inside a part has the kinematic space and the scattering correspondence of $K_{3,3}$, so $\mus=1$ and [1, Definition 3.2] holds word for word, while the added edge is a coloop and [1, (17)] fails. The implication from Definition 3.2 to (17) in [1, Proposition 3.7] therefore needs the hypothesis that no $s_{ij}$ vanishes identically on $\K_G$; with it, the proof given above applies. This is the reading of [1]: the paragraph before [1, Proposition 4.13] treats this graph as not copious, and it is absent from the tables of [2]. Throughout, ``copious'' means [1, Definition 3.8].
+
+\textbf{Lemma 2.2} (persistence). \emph{Let $Y(G)\subsetneq\M_{0,n}$ be the union of the closures of the images of the non-main components of $Z^\circ(G)$; it is a proper closed subset. If some $s^0\in\K_G$ has $k$ distinct nondegenerate solutions, then $\Ns(G)\ge k$. If moreover these solutions lie outside $Y(G)$, or $S_G$ has rank $\kappa(G)+n-3$ at them, then $\mus(G)\ge k$.}
+
+\pf By the implicit function theorem the $k$ points of $Z^\circ(G)$ over $s^0$ extend to $k$ disjoint analytic sections over a ball around $s^0$, each inside one component. The ball meets the Zariski open subset of $\K_G$ over which the counts are generic. A point of $Z^\circ(G)$ outside the preimage of $Y(G)$ is on a main component, and so is a point of maximal rank by Lemma 2.1. \fin
+
+\textbf{Lemma 2.3} (spanning subgraphs). \emph{If $H$ is a spanning subgraph of $G$, then $\Ns(G)\ge\Ns(H)$ and $\mus(G)\ge\mus(H)$.}
+
+\pf $\K_H\subseteq\K_G$, and for $s^0\in\K_H$ the systems of $H$ and $G$ at $s^0$ and their Jacobians coincide; this gives the statement for $\Ns$ by Lemma 2.2. Let $\mus(H)\ge1$ with main component $C_H$. It is irreducible and dominates $\M_{0,n}$, so the preimage of $Y(G)$ in $C_H$ is a proper closed subset, of dimension less than $\dim\K_H$, and its image in $\K_H$ is not dense. So for generic $s^0\in\K_H$ the $\mus(H)$ points of $C_H$ over $s^0$ are nondegenerate solutions of $G$ outside $Y(G)$. Apply Lemma 2.2. \fin
+
+\textbf{Lemma 2.4} (certificates). \emph{Let $p$ be an odd prime, $s\in\K_G(\F_p)$, and $x^1,\dots,x^k\in\F_p^n$ distinct points with the same gauge coordinates, each with distinct coordinates, each a critical point of $L_G(s)$ with Hessian invertible modulo $p$ and with $\operatorname{rank}S_G(x^i)=\kappa(G)+n-3$ modulo $p$. Then $\mus(G)\ge k$.}
+
+\pf Every minor of an unsigned incidence matrix is $0$ or $\pm$ a power of $2$, so for odd $p$ its rank modulo $p$ equals its rank over $\Q$ and $\K_G(\Z_p)\to\K_G(\F_p)$ is onto. Lift $s$ to $\Z_p$. By Hensel's lemma each $x^i$ lifts to a critical point over $\Z_p$ with the same gauge coordinates; the lifts are distinct, have distinct coordinates, invertible Hessian, and rank $\kappa(G)+n-3$, since a minor that is a unit modulo $p$ is nonzero and the rank cannot exceed this value. The tuples $(s,x^1,\dots,x^k)$ with these properties form a constructible set defined over $\Q$ with a point over $\Q_p$, hence over $\overline\Q\subset\C$. Apply Lemma 2.2. \fin
+
+\section*{3\quad Star--triangle elimination}
+\textbf{Lemma 3.1.} \emph{Let $v$ be a vertex with exactly three neighbours $a,b,c$, and let $s\in\K_G$ with $s_{va}s_{vb}s_{vc}\ne0$. Define weights $s'$ on the pairs of $V\setminus\{v\}$ by
+\[ s'_{ab}=s_{ab}-s_{vc},\qquad s'_{ac}=s_{ac}-s_{vb},\qquad s'_{bc}=s_{bc}-s_{va}, \]
+where a missing edge has weight $0$, and $s'=s$ on all other pairs. Then $s'$ satisfies momentum conservation, and restriction $x\mapsto y=x|_{V\setminus\{v\}}$ is a bijection from the critical points of $L_G(s)$ on $\M_{0,n}$ to those critical points $y$ of $L'=\sum s'_{ij}\log(y_i-y_j)$ on $\M_{0,n-1}$ for which $\varphi(y)\ne y_j$ for all $j\notin\{a,b,c\}$, where
+\[ \varphi(y)=\frac{s_{va}y_by_c+s_{vb}y_ay_c+s_{vc}y_ay_b}{-(s_{va}y_a+s_{vb}y_b+s_{vc}y_c)}\in\PP^1 . \]
+Nondegenerate points correspond to nondegenerate points.}
+
+\pf Because $s_{va}+s_{vb}+s_{vc}=0$, the numerator of $F_v$ is linear in $x_v$, with unique zero $x_v=\varphi(y)$. Write $D$ for the denominator of $\varphi$. If $D=0$ the numerator of $\varphi$ equals $s_{vb}(y_b-y_c)(y_b-y_a)\ne0$, so $\varphi=\infty$; the statement is invariant under $\mathrm{PGL}_2$ because the three weights at $v$ sum to zero, so we may assume $D\ne0$. A direct computation gives
+\[ \varphi(y)-y_a=\frac{s_{va}(y_a-y_b)(y_a-y_c)}{D} \]
+and its two analogues. Hence $\varphi(y)\notin\{y_a,y_b,y_c\}$ and, using the zero sum again,
+\[ \sum_{w\in\{a,b,c\}}s_{vw}\log(\varphi(y)-y_w)=\mathrm{const}-s_{vc}\log(y_a-y_b)-s_{vb}\log(y_a-y_c)-s_{va}\log(y_b-y_c). \]
+So $L_G(y,\varphi(y))=L'(y)+\mathrm{const}$, and since $\partial L_G/\partial x_v$ vanishes at $x_v=\varphi(y)$ the chain rule gives $\partial_iL_G(y,\varphi(y))=\partial_iL'(y)$ for $i\ne v$. Conservation for $s'$ at $a$ reads $\sum_js_{aj}-s_{va}-s_{vb}-s_{vc}=0$. At $x_v=\varphi(y)$,
+\begin{equation}\tag{1}
+\frac{\partial^2L_G}{\partial x_v^2}=-\frac{D^4}{s_{va}s_{vb}s_{vc}\,(y_a-y_b)^2(y_a-y_c)^2(y_b-y_c)^2}\ne0,
+\end{equation}
+and the Hessian of $L'$ is the Schur complement of this entry in the Hessian of $L_G$. \fin
+
+\textbf{Tracking.} Let $W$ be a linear space of weights on the pairs of a vertex set $V$, all satisfying momentum conservation, and let $N(V,W)$ be the number of critical points on $\M_{0,|V|}$ of the corresponding potential for generic weights in $W$. Write $\pi$ for the linear map $s\mapsto s'$.
+
+\textbf{Corollary 3.2.} \emph{If exactly three of the pairs at $v$ are not identically zero on $W$, then $N(V,W)\le N(V\setminus\{v\},\pi(W))$.}
+
+\pf The three weights at $v$ are nonzero linear forms on $W$, so generic $s\in W$ satisfies the hypothesis of Lemma 3.1. The map $\pi\colon W\to\pi(W)$ is linear and onto, so the preimage of a dense open subset of $\pi(W)$ is dense and open in $W$. The number of critical points is a constructible function of the weights, and restriction is injective on critical points. \fin
+
+The weights in $\pi(W)$ are in general not generic in the kinematic space of a graph, and a pair may acquire a weight or lose it identically. This is why $W$ is a space of weights on all pairs.
+
+\textbf{Lemma 3.3} (four points). \emph{If $|V|=4$ and $W\ne0$ then $N(V,W)\le1$. In particular $N(K_4)=\Ns(K_4)=\mus(K_4)=1$.}
+
+\pf Conservation gives $s_{12}=s_{34}=A$, $s_{13}=s_{24}=B$, $s_{14}=s_{23}=C$ with $A+B+C=0$. In terms of the cross-ratio $u=(x_1-x_2)(x_3-x_4)/\bigl((x_1-x_3)(x_2-x_4)\bigr)$, for which $1-u=(x_1-x_4)(x_2-x_3)/\bigl((x_1-x_3)(x_2-x_4)\bigr)$, the potential is $A\log u+C\log(1-u)$ up to a constant. Its critical equation $A(1-u)=Cu$ has at most one solution $u\notin\{0,1,\infty\}$ unless $A=B=C=0$; for $ABC\ne0$ the solution $u=-A/B$ exists and is nondegenerate. \fin
+
+\textbf{Lemma 3.4} (octahedron on a face hyperplane). \emph{Let $O$ be the octahedron $K_{2,2,2}$, let $T$ be one of its triangles and let $W\subset\K_O$ be the hyperplane on which the three weights of $T$ sum to zero. Then $N(O,W)\le1$.}
+
+\pf This is an exact elimination over the field of rational functions in five free weights, carried out in the script \texttt{octahedron\_hyperplane.py}. With three points at $0,1,\infty$ and unknowns $a,b,c$, one equation is linear in $c$ and a second, after substitution, is linear in $b$. Where the leading coefficient of either vanishes, that equation reduces to a weight times $a(a-1)$, so there is no solution with distinct coordinates. After both substitutions the numerator of the last equation is $w\cdot(a-1)^2\cdot\beta_1(a)^2\cdot\beta_2(a)\cdot\ell(a)$, with $w$ a weight and $\beta_1,\beta_2,\ell$ linear in $a$. Here $\beta_1$, $\beta_2$ are the two leading coefficients just mentioned and $a=1$ is a collision, so every critical point has $\ell(a)=0$, and $b$, $c$ are determined by $a$. \fin
+
+Without the hyperplane condition the last factor is quadratic, in agreement with $\mu(O)=2$. Both counts were confirmed by a Gr\"obner basis computation in a different gauge with random rational weights.
+
+\textbf{Proposition 3.5} (star--triangle equivalence). \emph{Let $n\ge5$, let $v$ have exactly three neighbours $a,b,c$ with at most one non-adjacent pair among them, and let $G'$ be $G-v$ with that pair added. If a pair $ab$ is added, assume that it is not a forced-zero edge of $G'$; equivalently, $vc$ is not forced zero in $G$. Then $N(G)=N(G')$, $\Ns(G)=\Ns(G')$ and $\mus(G)=\mus(G')$. If $G'$ is copious, so is $G$. If $G$ is copious, the assumption holds and $\mu(G)=\mus(G')$.}
+
+\pf For $s\in\K_G$ put $\sigma=(s_{va},s_{vb},s_{vc})$ and let $s'$ be as in Lemma 3.1. Then $s\mapsto(s',\sigma)$ is a linear isomorphism of $\K_G$ onto $\K_{G'}\times\{\sigma:\sigma_a+\sigma_b+\sigma_c=0\}$ if $abc$ is a triangle, and onto $\{(s',\sigma):\sigma_c=-s'_{ab}\}$ if $ab$ is the added pair. In both cases $\sigma_a$ is a free coordinate for fixed $s'$ and $\sigma_c$, and $\sigma_c\not\equiv0$, by freeness or by the assumption. So $\sigma_a\sigma_b\sigma_c\ne0$ on a dense open subset $\Omega$ of $\K_G$ whose image contains a dense open subset of $\K_{G'}$. For $s\in\Omega$, Lemma 3.1 identifies the solutions of $G$ at $s$ with the pairs $(y,\varphi(y))$, $y$ a solution of $G'$ at $s'$ with $\varphi(y)\notin\{y_j:j\ne a,b,c\}\cup\{\infty\}$, and nondegeneracy corresponds. For fixed $s'$, $\sigma_c$ and $y$, $\varphi$ is a M\"obius function of $\sigma_a$ with determinant $\sigma_c(y_b-y_a)(y_b-y_c)(y_c-y_a)\ne0$, so it is injective and avoids the excluded values for all but finitely many $\sigma_a$. Hence $Z^\circ(G)$ over $\Omega$ is a dense open subset of the pull-back of $Z^\circ(G')$, components correspond, and $\Ns(G)=\Ns(G')$; the same argument applied to all solutions gives $N(G)=N(G')$, both being infinite together. A component of $Z^\circ(G')$ with dense image in $\M_{0,n-1}$ gives a component of $Z^\circ(G)$ with dense image in $\M_{0,n}$, because $\varphi$ takes all but finitely many values as $\sigma_a$ varies, and conversely; so $\mus(G)=\mus(G')$.
+
+On $\K_G$ the weights $\sigma_a$, $\sigma_b$, $\sigma_c$, $s_{ac}=s'_{ac}+\sigma_b$, $s_{bc}=s'_{bc}+\sigma_a$ and, in the triangle case, $s_{ab}=s'_{ab}+\sigma_c$ are not identically zero. So a forced-zero edge of $G$ is an edge of $G'$ outside $\{a,b,c\}$ that is forced zero in $G'$. If $G'$ is copious, $G$ has no forced-zero edge and $\mus(G)\ge1$, so $G$ is copious by Lemma 2.1. If $G$ is copious, $vc$ is not forced zero and $\mu(G)=\mus(G)=\mus(G')$. \fin
+
+The assumption cannot be dropped, and $G'$ need not be copious when $G$ is. Let $a,b$ lie in one part of $K_{3,3}$ and $c$ in the other. If $v$ is joined to $a,b,c$ then $vc$ is forced zero and $\Ns(G)=0$, while $G'=K_{3,3}+ab$ has $\Ns=1$. If $v$ is joined to $a,b,c$ in $K_{3,3}+ab$, then $G$ is copious with $\mu=1$ and $G'=K_{3,3}+ab$ is not copious.
+
+\textbf{Lemma 3.6} (hub decoupling). \emph{Let $W$ be a space of weights on the pairs of $V$ as above, let $H=\{a,b,c\}\subset V$, and let $V\setminus H=A_1\sqcup\dots\sqcup A_r$ be a partition such that every pair with ends in two different blocks is identically zero on $W$. For $s\in W$ let $\rho_i(s)$ be the weights on the pairs of $A_i\cup H$ that agree with $s$ on every pair meeting $A_i$ and are
+\[ t_{ab}=\tfrac12(c_a+c_b-c_c),\qquad t_{ac}=\tfrac12(c_a+c_c-c_b),\qquad t_{bc}=\tfrac12(c_b+c_c-c_a),\qquad c_h=-\sum_{v\in A_i}s_{vh}, \]
+on the pairs inside $H$. Then $\rho_i(s)$ satisfies momentum conservation and $N(V,W)\le\prod_iN(A_i\cup H,\rho_i(W))$.}
+
+\pf At $v\in A_i$ the pairs from $v$ to other blocks have weight zero, so conservation is inherited; at $a$ the sum is $t_{ab}+t_{ac}-c_a=0$, and likewise at $b$, $c$. Take $a,b,c$ as gauge vertices. The critical equations are $F_v=0$ for $v\notin H$, and the weights inside $H$ do not enter them. For $v\in A_i$ the terms of $F_v$ from other blocks vanish, so $F_v$ involves only the coordinates of $A_i$ and is the equation at $v$ of the system on $A_i\cup H$ with weights $\rho_i(s)$ in the same gauge. So restriction to the blocks maps the critical points for $s$ injectively into the product of the critical sets of the blocks. Each $\rho_i\colon W\to\rho_i(W)$ is linear and onto, so a generic $s\in W$ has every $\rho_i(s)$ generic. \fin
+
+\section*{4\quad The soft and collinear inequalities}
+\textbf{Theorem 4.1.} \emph{Let $n\ge5$, let $v$ have $d\ge3$ neighbours, $H=G-v$, and suppose no edge at $v$ is forced zero on $\K_G$. Then $\Ns(G)\ge(d-2)\Ns(H)$ and $\mus(G)\ge(d-2)\mus(H)$.}
+
+\pf Assume $\Ns(H)\ge1$. Then $H$ is connected, since otherwise one component can be moved by a M\"obius map and solutions are not isolated. Let $\Sigma_0=\{\sigma\in\C^{N(v)}:\sum\sigma_a=0\}$ and let $R\subseteq\Sigma_0$ be the image of $\K_G$ under restriction to the edges at $v$. A vector $\sigma\in\Sigma_0$ lies in $R$ if and only if $-\sigma$, extended by zero, is in the image of the incidence map $\C^{E(H)}\to\C^{V(H)}$. That image is everything if $H$ is not bipartite, and is $\{w:\sum_Xw=\sum_Yw\}$ if $H$ is bipartite with parts $X$, $Y$. So either $R=\Sigma_0$, or $R=\{\sigma:\sum_{N(v)\cap X}\sigma=\sum_{N(v)\cap Y}\sigma=0\}$ with $p=|N(v)\cap X|$ and $q=|N(v)\cap Y|$. In the second case $p,q\ge2$, because $p\le1$ or $q\le1$ would force an edge at $v$ to zero or give $R=\Sigma_0$; in particular $d\ge4$.
+
+Take $s^0\in\K_H$ with nondegenerate solutions $c^{(1)},\dots,c^{(m)}$, gauge vertices in $H$, a generic $\sigma\in R$, some $s^1\in\K_G$ restricting to $\sigma$, and $s(\varepsilon)=s^0+\varepsilon s^1\in\K_G$. For $\varepsilon\ne0$ the system of $G$ at $s(\varepsilon)$ is equivalent to
+\[ \Phi_i:=F_i^H(s^0;x_H)+\varepsilon\Bigl[F_i^H(s^1|_H;x_H)+\frac{\sigma_i}{x_i-x_v}\Bigr]=0\quad(i\in H,\ i\notin g),\qquad \Phi_v:=\sum_a\frac{\sigma_a}{x_v-x_a}=0, \]
+with $\sigma_i=0$ for $i\notin N(v)$, because $F_v^G=\varepsilon\Phi_v$. At $\varepsilon=0$ the solutions are $x_H=c^{(k)}$ and $x_v=\xi$ a root of $P(\xi)=\sum_a\sigma_a\prod_{b\ne a}(\xi-c_b)$. The map $\sigma\mapsto P$ is linear and injective from $\Sigma_0$ to the polynomials of degree at most $d-2$, since $P(c_a)=\sigma_a\prod_{b\ne a}(c_a-c_b)$ and the coefficient of $\xi^{d-1}$ is $\sum\sigma_a=0$; both spaces have dimension $d-1$, so it is an isomorphism. If $R=\Sigma_0$, $P$ is a generic polynomial of degree $d-2$: it has $d-2$ simple roots, none among the $c_j$. If $R$ is a hyperplane, $P$ is generic in a hyperplane $\mathcal H$ of that space. $\mathcal H$ is not the hyperplane of polynomials of degree less than $d-2$: the coefficient of $\xi^{d-2}$ is $\sum_a\sigma_ac_a$, and this functional is proportional on $\Sigma_0$ to $\sum_{a\in N(v)\cap X}\sigma_a$ only if $c$ is constant on $N(v)\cap X$ and on $N(v)\cap Y$, which is excluded because the $c_a$ are distinct and $p\ge2$. It is not contained in the discriminant: the discriminant of polynomials of degree $d-2\ge2$ is an irreducible hypersurface of degree $2(d-2)-2\ge2$, and for $d=4$, where this degree is $2$, it is the irreducible quadric $b^2-4ac=0$. It is not an evaluation hyperplane $P(c_j)=0$: for $j\notin N(v)$ because the functional defining $\mathcal H$ is a combination of the $p$ evaluations at $c_a$, $a\in X\cap N(v)$, and any $d-1\ge p+1$ evaluations at distinct points are independent on polynomials of degree at most $d-2$; for $a\in N(v)$ because $\sigma_a$ is not zero on $R$. So again $P$ has $d-2$ simple roots away from all $c_j$.
+
+The Jacobian of $\Phi$ at $\varepsilon=0$ is block triangular with blocks $J_H(c^{(k)})$ and $\partial\Phi_v/\partial x_v=P'(\xi)/\prod_a(\xi-c_a)\ne0$. The implicit function theorem gives $m(d-2)$ solutions of $\Phi=0$ for small $\varepsilon$, with all coordinates distinct. For $\varepsilon\ne0$ they solve the system of $G$ at $s(\varepsilon)$, whose Jacobian is that of $\Phi$ with one row multiplied by $\varepsilon$, hence invertible. By Lemma 2.2, $\Ns(G)\ge m(d-2)$.
+
+For $\mus$ let $C_H$ be the main component of $Z^\circ(H)$ and let $\mathcal L$ be the set of triples $((s^0,c),\xi,\sigma)$ with $(s^0,c)\in C_H$, $\xi\notin\{c_j\}$, $\sigma\in R$ and $\sum_a\sigma_a/(\xi-c_a)=0$. For fixed $((s^0,c),\xi)$ the last condition is one linear equation on $R$, and it is not identically zero there: on $\Sigma_0$ it is $P\mapsto P(\xi)/\prod_a(\xi-c_a)$, and in the hyperplane case evaluation at $\xi$ is not proportional to the functional defining $\mathcal H$, by the independence of evaluations. So $\mathcal L$ is a vector bundle of rank $\dim R-1$ over an open subset of $C_H\times\C$, hence irreducible of dimension $\dim\K_H+\dim R$. Its image in $\M_{0,n}$, the set of points $(c,\xi)$, is dense, and it maps dominantly with finite fibres to $\K_H\times R$. The preimage of $Y(G)$ in $\mathcal L$ is a proper closed subset, so its image in $\K_H\times R$ is not dense: for generic $(s^0,\sigma)$ no limit point $(c^{(k)},\xi)$ with $(s^0,c^{(k)})\in C_H$ lies in $Y(G)$. Since $Y(G)$ is closed in $\M_{0,n}$, the corresponding $(d-2)\mus(H)$ solutions are outside $Y(G)$ for small $\varepsilon\ne0$. Apply Lemma 2.2. \fin
+
+\textbf{Proof of Theorem A.} If $G$ is copious no edge is forced zero and $\deg v\ge3$ [1, Proposition 3.3], and $\mu(G-v)\le\mus(G-v)$. For $n=4$, $G=K_4$ and $G-v$ is not copious. \fin
+
+\textbf{Theorem 4.2.} \emph{Let $n\ge5$, let $e=ij$ be an edge that is not forced zero, and suppose $i$ and $j$ have $t\ge2$ common neighbours. Then $\Ns(G)\ge\Ns(G-e)+\Ns(G/e)$ and $\mus(G)\ge\mus(G-e)+\mus(G/e)$.}
+
+\pf Write $m$ for the merged vertex of $G/e$ and $W=N(i)\cap N(j)$. Define $\pi\colon\K_{G-e}\to\K_{G/e}$ by $s'_{mk}=s_{ik}+s_{jk}$, a missing pair having weight $0$, and $s'=s$ elsewhere; conservation at $m$ is the sum of those at $i$ and $j$.
+
+\emph{$\pi$ is onto and its fibres contain a free direction.} Given $s'\in\K_{G/e}$, put $s_{ik}=s'_{mk}$ for $k\in N(i)\setminus N[j]$, $s_{jk}=s'_{mk}$ for $k\in N(j)\setminus N[i]$, choose $(s_{iw})_{w\in W}$ with $\sum_ws_{iw}=-\sum_{k\in N(i)\setminus N[j]}s'_{mk}$, and put $s_{jw}=s'_{mw}-s_{iw}$. Conservation holds at $i$ by the choice, at $j$ because the sums at $i$ and $j$ add up to the sum at $m$, and elsewhere trivially. The choices form an affine space of dimension $t-1\ge1$.
+
+Let $s'$ have nondegenerate solutions $y^{(1)},\dots,y^{(m')}$, with gauge vertices different from $i$, $j$, which is possible since $n\ge5$. For $s^0\in\pi^{-1}(s')$ put $A(y)=\sum_{k\in N(i)-j}s^0_{ik}/(y_m-y_k)$. On the fibre this is an affine function of $(s_{iw})_w$ with linear part $\sum_ws_{iw}/(y_m-y_w)$; since the numbers $1/(y_m-y_w)$, $w\in W$, are distinct and $t\ge2$, it is not constant on $\{\sum_ws_{iw}=\mathrm{const}\}$. So for generic $s^0$ in the fibre, $A(y^{(l)})\ne0$ for all $l$.
+
+Since $e$ is not forced zero there is $\tau\in\K_G$ with $\tau_e=1$. Put $s(\varepsilon)=s^0+\varepsilon\tau$, so $s_e(\varepsilon)=\varepsilon$, and substitute $x_j=x_i+\varepsilon u$. With $A_i(x,\varepsilon)=\sum_{k\in N(i)-j}s_{ik}(\varepsilon)/(x_i-x_k)$ and $A_j(x,u,\varepsilon)=\sum_{k\in N(j)-i}s_{jk}(\varepsilon)/(x_i+\varepsilon u-x_k)$,
+\[ F_i=\frac1{-u}+A_i,\qquad F_j=\frac1u+A_j,\qquad F_k=\sum_{l\ne i,j}\frac{s_{kl}}{x_k-x_l}+\frac{s_{ki}}{x_k-x_i}+\frac{s_{kj}}{x_k-x_i-\varepsilon u}. \]
+Consider $\Psi=(F_k\ (k\ne i,j,\ k\notin g),\ F_i+F_j,\ F_i)$ in the unknowns $(x_k\ (k\ne j,\ k\notin g),\ u)$. At $\varepsilon=0$ the first two groups are the system of $G/e$ at $s'$ and the last is $-1/u+A(x)$. So $(y^{(l)},u=1/A(y^{(l)}))$ is a solution with block-triangular Jacobian, with blocks $J_{G/e}(y^{(l)})$ and $1/u^2$. The implicit function theorem gives solutions for small $\varepsilon$ with $u$ finite and nonzero, hence $x_j\ne x_i$ and all coordinates distinct. For $\varepsilon\ne0$ they solve the system of $G$ at $s(\varepsilon)$, nondegenerately, since the change of unknowns and of equations is invertible.
+
+If moreover $s^0$ has $m''$ nondegenerate solutions as a point of $\K_{G-e}$, these persist for small $\varepsilon$ and stay away from $x_i=x_j$, so they differ from the $m'$ solutions above. A generic $s^0\in\K_{G-e}$ has $\pi(s^0)$ generic, since $\pi$ is linear and onto, and has $A\ne0$ at every solution: on the fibre product $T=\K_{G-e}\times_{\K_{G/e}}Z^\circ(G/e)$, which is \'etale over $\K_{G-e}$ and whose components are the preimages of those of $Z^\circ(G/e)$, the regular function $A$ is not constant on any fibre of $T\to Z^\circ(G/e)$, so $\{A=0\}$ contains no component of $T$ and its image in $\K_{G-e}$ is not dense. By Lemma 2.2, $\Ns(G)\ge\Ns(G-e)+\Ns(G/e)$.
+
+For $\mus$: the main points of $G-e$ over a generic $s^0$ lie outside $Y(G)$ as in Lemma 2.3, and persist. For the contraction part let $X$ be the smooth variety with coordinates $x_k$ ($k\notin g$, $k\ne j$) and $\delta=x_j-x_i$, subject to $x_k\ne x_l$ for $k,l\ne j$ and $x_i+\delta\ne x_k$ for $k\ne i,j$. Then $X\cap\{\delta\ne0\}$ is the gauge chart of $\M_{0,n}$ and $D=X\cap\{\delta=0\}$ is the gauge chart of $\M_{0,n-1}$, an irreducible divisor. Let $Y_1$ be a component of $Y(G)\cap X$ and $\overline Y_1$ its closure in $X$. It is irreducible of dimension at most $n-4$, and $\overline Y_1\cap D$ is a closed subset missing the dense subset $Y_1$, so it has dimension at most $n-5<\dim D$. Hence the closure of $Y(G)$ meets $D$ in a proper closed subset $Y_D$. The main component of $Z^\circ(G/e)$ dominates $\M_{0,n-1}$, so for generic $s'$, hence for generic $s^0$, the main points $y^{(l)}$ of $G/e$ over $s'=\pi(s^0)$ are not in $Y_D$. A neighbourhood of $(y^{(l)},\delta=0)$ in $X$ then misses the closure of $Y(G)$, and the solution constructed above converges to this point as $\varepsilon\to0$, so it lies outside $Y(G)$ for small $\varepsilon\ne0$. Apply Lemma 2.2. \fin
+
+\textbf{Proof of Theorem B.} For copious $G$ no edge is forced zero, $\mu(G)=\mus(G)$, and $\mu(H)\le\mus(H)$ for every $H$. \fin
+
+\textbf{One common neighbour.} The same proof gives $\Ns(G)\ge\Ns(G-e)+\#\{l:A(y^{(l)})\ne0\}$; with one common neighbour there is no free direction and $A$ can vanish identically. Example: $G=K_{3,4}-03+36$ with parts $\{0,1,2\}$, $\{3,4,5,6\}$ and $e=13$ has $\Ns(G)=0$, since the edge $36$ is forced zero and vertex $3$ then has two effective neighbours, while $\Ns(G/e)=1$. In the data of [2] no copious $G$ violates the inequality with one common neighbour ($10{,}627$ cases), and $52$ of $2{,}508$ cases with no common neighbour do.
+
+\section*{5\quad Minimal kinematics graphs with fewer than $3n-6$ edges}
+For a member $G$ of one of the families, call the $m$ vertices of the type of $6$, $7$ in $A_m$, $C_m$, and the $t-2$ vertices of $Q\setminus\{q,q'\}$ in $F_t$, the \emph{repeated} vertices; they are pairwise non-adjacent, of degree $3$, with a common neighbourhood $R$. The other vertices form the \emph{core}. In $F_4$ we have $q=3$, $q'=4$ and the added vertex is $7$. All family members, and all graphs obtained from them by adding edges, are connected and contain a triangle, so $\kappa=n$.
+
+\textbf{Upper bound $N\le1$.} Eliminating a repeated vertex changes only the weights of the three pairs inside $R$, so every other repeated vertex keeps exactly its three original pairs and Corollary 3.2 applies to them one after another. The result is the space $W_0$ of weights on the pairs of the core obtained from the weights on the core edges by subtracting from the pairs inside $R$ the sums $\tau_w=\sum_us_{uw}$ over the repeated vertices $u$. The constraints on the core weights and $\tau$ are conservation at the core vertices and $\sum_{w\in R}\tau_w=0$, so $W_0$ does not depend on the number of repeated vertices.
+
+\emph{$F_t$.} The core has vertices $0,1,2,q,q'$ and $7$, with $7$ joined to $0,q,q'$; the pairs $01$, $02$, $12$ now carry weights. Eliminate $7$. Summing conservation over $\{0,1,2\}$, over the repeated vertices and over $\{q,q'\}$ gives $s_{qq'}=s_{07}$ on $\K_G$, so the pair $qq'$ has weight $s_{qq'}-s_{07}=0$ afterwards. The vertex $q$ is left with the pairs to $0,1,2$; the pair $0q$ has weight $s_{0q}-s_{7q'}$, which is not identically zero (take a weight supported on a $4$-cycle through $0$, $q$, $1$ and a repeated vertex). Eliminate $q$. Four vertices $0,1,2,q'$ remain and the pair $1q'$ still has its original weight, so the space is nonzero and Lemma 3.3 gives $N\le1$.
+
+\emph{$A_m$.} After the repeated vertices are eliminated, vertex $5$ has the pairs $52$, $50$, $51$ with weights $s_{52}$, $-\tau_1$, $-\tau_0$, and the pair $01$ has weight $-\tau_5$. Eliminate $5$: the pair $01$ gets weight $-\tau_5-s_{52}$, which is zero by conservation at $5$. Vertex $0$ is left with the pairs to $2,3,4$; the pair $02$ has weight $-(s_{03}+s_{04})$ by conservation at $0$. Eliminate $0$. Four vertices $1,2,3,4$ remain and the pair $13$ still has its original weight. Lemma 3.3 gives $N\le1$.
+
+\emph{$C_m$.} After the repeated vertices are eliminated, the core is the octahedron with non-adjacent pairs $05$, $14$, $23$, and the weights of the triangle $345$ are $-\tau_5,-\tau_4,-\tau_3$, with sum zero. Conversely every weight $w$ in this hyperplane arises: take $s=w$ on the nine core edges and $\tau_3=-w_{45}$, $\tau_4=-w_{35}$, $\tau_5=-w_{34}$. So $W_0$ is the hyperplane of Lemma 3.4 and $N\le1$.
+
+In each case the statements ``exactly three pairs are not identically zero'' are checked in exact rational arithmetic by the verifier (Section 8) for the members with $n=8$ and $n=9$; by the independence of $W_0$ from the number of repeated vertices this covers all members.
+
+\textbf{Lower bounds.} For $F_4$, $A_2$, $C_2$ the certificate file contains a certificate as in Lemma 2.4 with $k=1$, with all weights nonzero, so $\mus\ge1$. For each of their $12$, $12$, $13$ non-edges $e$ it contains a certificate with $k=2$ for $G+e$, so $\mus(G+e)\ge2$.
+
+Now let $G$ be any family member. It is obtained from the member $G_8$ with $n=8$ by adding repeated vertices, each joined to three vertices of a connected non-bipartite graph, so no edge at the new vertex is forced zero and Theorem 4.1 with $d=3$ gives $\mus(G)\ge\mus(G_8)\ge1$. Let $e$ be a non-edge of $G$. Keep two repeated vertices, among them the endpoints of $e$ that are repeated, and delete the others. The deleted vertices are not incident with $e$, so what remains is $G_8+e'$ with $e'$ a non-edge of $G_8$, and $G+e$ is obtained from it by adding vertices of degree three. Theorem 4.1 gives $\mus(G+e)\ge\mus(G_8+e')\ge2$, and Lemma 2.3 gives $\mus(G')\ge2$ for every graph $G'$ containing $G+e$.
+
+\textbf{Proof of Theorems E and F.} No edge $e$ of a family member $G$ is forced zero: every edge of $G$ lies on a cycle, and $G$ contains a $K_4$ (on $\{0,q,q'\}$ and the added vertex in $F_t$, on $\{1,2,3,4\}$ in $A_m$) or the triangles $012$, $013$, $024$, $125$ (in $C_m$), so $G-e$ is connected and contains a triangle, and $b(G-e)=b(G)=0$. So $G$ is copious by Lemma 2.1, and $1\le\mu(G)=\mus(G)\le N(G)\le1$. Every graph $G'$ properly containing $G$ is obtained by adding edges one at a time to a connected, non-bipartite copious graph, so it is copious by [1, Proposition 4.13], and $\mu(G')=\mus(G')\ge2$. The edge counts are $3t+4$, $10+3m$ and $9+3m$. \fin
+
+The restrictions $t\ge4$ and $m\ge2$ are needed: $F_3$ and $C_1$ have one-edge extensions with $\mu=1$, and $A_1$ has a vertex of degree two.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{l|p{0.76\textwidth}}
+graph (row, $\mu$) & one-edge extensions: added edge, row in \texttt{Data8.csv}, $\mu$\\\hline
+$F_4$ (160, 1) & $01,02$: 500, 2\quad $12$: 505, 2\quad $17,27$: 924, 3\quad $35,36,45,46$: 1267, 4\quad $56$: 1273, 4\quad $57,67$: 1902, 8\\
+$A_2$ (149, 1) & $01$: 487, 2\quad $05,15$: 486, 2\quad $35,45$: 924, 3\quad $26,27$: 1260, 4\quad $67$: 1333, 4\quad $36,37,46,47$: 1666, 6\\
+$C_2$ (273, 1) & $05,14,23$: 655, 2\quad $34,35,45$: 654, 2\quad $67$: 1390, 4\quad $06,07,16,17,26,27$: 1509, 5
+\end{tabular}
+\caption{The three graphs of Theorem E and their $37$ one-edge extensions in the table of [2]. Rows are the indices in the first column of \texttt{Data8.csv}; $\mu$ is the published ML degree. None of the $298$, $330$, $383$ listed graphs properly containing $F_4$, $A_2$, $C_2$ has ML degree $1$.}
+\end{table}
+
+\textbf{Remarks.} (a) $F_4$, $A_2$, $C_2$ are among the graphs with $n=8$ for which the right-hand side of $(*)$ differs from $\mu$. For $F_5$, $A_3$, $C_3$ it equals $1=\mu$. Whether $M_G$ is smooth for these graphs was not determined, so we do not know whether the inclusion reading of the conjecture fails under the hypotheses of [1, Conjecture 7.1].
+
+(b) $\mu$ is not minor-monotone: $A_2$ has $\mu=1$ and contains $K_5$ as a minor, by contracting an edge without common neighbours, and $\mu(K_5)=2$.
+
+\section*{6\quad $3$-trees, trilateration graphs and seeds}
+\textbf{Proof of Theorem C.} A $3$-tree $T$ arises from $K_4$ by adding vertices of degree $3$ whose neighbourhood is a triangle, so $N(T)=\Ns(T)=\mus(T)=1$ by Lemma 3.3 and Proposition 3.5. A graph $G$ of treewidth at most $3$ on $n\ge4$ vertices is a spanning subgraph of a $3$-tree $T$. If $G$ is copious, then $1\le\mu(G)=\mus(G)\le\mus(T)=1$ by Lemma 2.3. \fin
+
+\textbf{Lemma 6.1.} \emph{Let $T$ be a $3$-tree on $N\ge5$ vertices. Call a vertex simplicial if it has degree $3$ and its neighbourhood is a triangle. (F1) $T$ has at least two simplicial vertices, and no two simplicial vertices are adjacent. (F2) If $u$ is simplicial, $T-u$ is a $3$-tree. (F3) Every vertex of degree $3$ is simplicial. (F4) $T$ contains no $K_5$.}
+
+\pf Build $T$ from $K_4$ by attaching vertices to triangles. (F3): a vertex outside the initial $K_4$ has its attaching triangle as neighbourhood as long as its degree is $3$, and a vertex of the initial $K_4$ of degree $3$ has the other three as neighbours. (F4): a new vertex lies only in cliques of size at most $4$. (F1): for $N=5$ the graph is $K_5$ minus an edge, with two non-adjacent simplicial vertices. When a vertex $z$ is attached to a triangle $Q$, $z$ is simplicial, the vertices of $Q$ stop having degree $3$, and $Q$ contained at most one old simplicial vertex since no two were adjacent; so an old simplicial vertex outside $Q$ survives, and it is not adjacent to $z$. The simplicial vertices of the new graph are $z$ and the old ones outside $Q$, so they are again pairwise non-adjacent. (F2): induction on $N$; let $z$ be the last vertex of a construction. If $u=z$ this is the definition. Otherwise $u$ is not adjacent to $z$ by (F1), $u$ is simplicial in $T-z$, so $T-z-u$ is a $3$-tree by induction (for $N=5$, $T-u=K_4$ directly), and $z$ is attached to a triangle of it. \fin
+
+\textbf{Proof of Theorem D.} Let $G_k=G[v_1,\dots,v_k]$.
+
+\emph{(a) Copious, product bound.} Each $G_k$ is connected and contains a triangle, and for every edge $e$, $G_k-e$ is connected and contains a triangle: delete the last vertex first and use induction, noting that $K_4-e$ contains a triangle and a vertex with at least three earlier neighbours keeps two after an edge is removed. Hence $b(G_k-e)=b(G_k)=0$ and no edge of $G_k$ is forced zero. Theorem 4.1 gives $\mus(G_k)\ge(d_k-2)\mus(G_{k-1})$, and $\mus(K_4)=1$. So $G$ is copious by Lemma 2.1 and $\mu(G)\ge\prod(d_k-2)$.
+
+\emph{(b) Dense case.} If $|G|\ge3n-5$ then $\sum_{k\ge5}d_k=|G|-6>3(n-4)$, so some $d_k\ge4$ and $\mu(G)\ge2$.
+
+\emph{(c) $\mu(G)=1$ implies $3$-tree.} Induction on $n$; $n=4$ is trivial. Let $n\ge5$ and $\mu(G)=1$. By (a) all $d_k=3$. Let $v=v_n$, $N(v)=\{a,b,c\}$, $T=G-v$. By Theorem A, $\mu(T)=1$, and $T$ is a trilateration graph, so $T$ is a $3$-tree by induction. If $N(v)$ is a triangle, $G$ is a $3$-tree. Suppose it is not. Then $n\ge6$, since for $n=5$, $T=K_4$.
+
+\emph{Case A: some simplicial vertex $u$ of $T$ is not adjacent to $v$.} Then $u$ has degree $3$ in $G$ with a triangle as neighbourhood, and Proposition 3.5 gives $\mus(G-u)=\mu(G)=1$. By (F2), $G-u=(T-u)+v$ is a trilateration graph on $n-1$ vertices; it is copious by (a), so $\mu(G-u)=1$ and by induction it is a $3$-tree, and by (F3) the neighbourhood of $v$ in it, which is $N(v)$, is a triangle. Contradiction.
+
+\emph{Case B: every simplicial vertex of $T$ is adjacent to $v$.} By (F1) there are two, $u_1$ and $u_2$, non-adjacent, and $N(v)=\{u_1,u_2,w\}$. If $w$ is adjacent to both, $u_1u_2$ is the only missing pair and Proposition 3.5, applied to the copious graph $G$, gives $\mu(G)=\mus(T+u_1u_2)$. The graph $T+u_1u_2$ is a trilateration graph with $3(n-1)-5$ edges, so this is at least $2$ by (b). Contradiction. Otherwise let $w$ be non-adjacent to $u_1$, renaming if necessary. Let $N_T(u_1)=\{p,q,r\}$; this triangle is disjoint from $\{u_2,w,v\}$. For $x\in\{p,q,r\}$ the edge $e=u_1x$ has exactly two common neighbours in $G$, the other two of $p,q,r$, since $v$ is not adjacent to $x$. The graph $G/e$ is $(T-u_1)+v$ with $v$ joined to $\{x,u_2,w\}$: a trilateration graph on $n-1\ge5$ vertices by (F2). If $\{x,u_2,w\}$ is not a triangle, $G/e$ is not a $3$-tree by (F3), so $\mu(G/e)\ge2$ by induction, and $\mu(G)\ge2$ by Theorem B. Contradiction. If $\{x,u_2,w\}$ is a triangle for all three $x$, then $\{p,q,r,u_2,w\}$ is a $K_5$ in $T$, contradicting (F4).
+
+\emph{(d) $3$-tree implies $\mu=1$:} Theorem C. \fin
+
+\textbf{Corollary 6.2.} \emph{An ordering $v_1,\dots,v_n$ of the vertices of $G$ in which $v_1,\dots,v_4$ induce $K_4$ has every $G[v_1,\dots,v_k]$, $k\ge4$, copious if and only if it is a trilateration order.}
+
+\pf Copious graphs have minimum degree at least $3$ [1, Proposition 3.3]; the converse is Theorem D(a). \fin
+
+\textbf{Proof of Theorem G.} The first sentence is Theorem A. A seed $S\ne K_4$ is not a $3$-tree, because a $3$-tree on at least $5$ vertices has a copious vertex deletion by (F2) and Theorem D. So if $\mu(S)=1$, then $S$ has at most $3|V(S)|-6$ edges by Theorem R and not exactly that many by Theorem S, which is proved in Section 6.2 without use of Theorem G. \fin
+
+Deleting vertices from a copious graph with $\mu=1$, keeping the graph copious, ends in a seed with $\mu=1$ and the same edge deficit $3n-6-|G|$, since every deleted vertex has degree $3$. So the graphs with $\mu=1$ are obtained from the seeds with $\mu=1$ by adding vertices of degree $3$.
+
+The argument of Theorem D(a) applies to any start that is not bipartite: if $G[A]$ is copious and not bipartite, and $V\setminus A$ can be ordered so that each vertex $u$ has $d_u\ge3$ neighbours among $A$ and the earlier vertices, then $G$ is copious and $\mu(G)\ge\mu(G[A])\prod_u(d_u-2)$. For bipartite $G[A]$ this can fail: $K_{3,3}$ with a vertex joined to two vertices of one part and one of the other is not copious.
+
+\textbf{Proposition 6.3.} \emph{The three graphs on $\{0,\dots,8\}$ with edge sets
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[] $03,14,24,15,25,06,16,26,36,07,37,47,57,08,18,28,38$ ($17$ edges),
+\item[] $03,14,24,15,25,06,16,26,36,07,37,47,57,08,38,48,58,68$ ($18$ edges),
+\item[] $03,14,24,15,25,06,16,26,36,07,17,27,37,08,38,48,58,68,78$ ($19$ edges)
+\end{itemize}
+have $N\le1$. They have treewidth $4$, and star--triangle eliminations alone do not reduce them to four points or to the octahedron of Lemma 3.4.}
+
+\pf In each graph two vertices of degree $3$ with a common neighbourhood are eliminated by Corollary 3.2 (vertices $4,5$; $1,2$; $4,5$ respectively). The resulting space of weights on seven vertices is supported on two disjoint pairs $\{p,q\}$, $\{p',q'\}$, the twelve pairs from them to $H=\{6,7,8\}$, and pairs inside $H$; no pair between $\{p,q\}$ and $\{p',q'\}$ is supported. Lemma 3.6 with hubs $H$ gives two blocks on five vertices. In each block the image space has dimension $4$ and one of the three pairs inside $H$ is identically zero, so one hub has exactly three supported pairs; Corollary 3.2 removes it and leaves four vertices with a space of dimension $2$. Lemma 3.3 gives $N\le1$ for each block. The supports and dimensions at every step are verified in exact rational arithmetic by \texttt{prove.py}; a Gr\"obner basis computation over the field of rational functions in the free weights confirms one solution for every block. \fin
+
+\textbf{6.1 The edge bound.} Let $X\subseteq(\C^*)^r$ be a closed irreducible subvariety. Its \emph{ML degree} is the number of critical points of $\prod_kz_k^{u_k}$ on the smooth locus of $X$ for general $u\in\C^r$. By the main theorem of Huh [12], if $X$ has ML degree one then there are $\lambda\in(\C^*)^r$ and an integer $m\times r$ matrix $B=(b_{ik})$ with zero column sums such that, with $\ell_i(u)=\sum_jb_{ij}u_j$, the map
+\[ \Psi(u)=\Bigl(\lambda_k\prod_{i=1}^m\ell_i(u)^{b_{ik}}\Bigr)_{k=1,\dots,r} \]
+is dominant from $\PP^{r-1}$ to $X$.
+
+\textbf{Lemma 6.4} (Cattani--Dickenstein [14, Proposition 4.17]). \emph{Let $B$ be an integer $m\times r$ matrix with zero column sums and rank $r$, whose rows are nonzero and pairwise non-proportional, and let $d$ be the dimension of the closure $X$ of the image of $\Psi$. Then $r\le2d$.}
+
+In [14] this is the statement $\theta(A)\le(m(A)-2)/2$ for a homogeneous irreducible configuration $A$ with Gale dual $B$, where $m(A)=r$ and the dual defect is $\theta(A)=r-1-d$; the proof there uses the decomposition theorem of Furukawa and Ito [15]. The lattice hypothesis of [14] is met after replacing $B$ by a matrix $\widetilde B$ whose columns are a basis of the saturation of the column lattice of $B$: then $B=\widetilde BC$ with $C$ an integer $r\times r$ matrix of nonzero determinant, $\widetilde B$ has zero column sums and the same rows up to the invertible map $C$, and the image of its Horn map has dimension $d$ because the monomial map defined by $C$ is finite. We include a direct proof, which needs no such reduction.
+
+\pf Regard $\Psi$ as a rational map on $\C^r$, homogeneous of degree zero, and put $k=r-d$. If $k=0$ there is nothing to prove; let $k\ge1$. \emph{Fibres are linear.} Since the column sums vanish, $\sum_i\ell_i=0$ and
+\[ \sum_ku_k\,d\log\Psi_k=\sum_i\ell_i(u)\frac{d\ell_i}{\ell_i}=d\Bigl(\sum_i\ell_i\Bigr)=0 \]
+at every $u$ in the domain. So for $u$ in a dense open set $U_0$, where no $\ell_i$ vanishes, $x=\Psi(u)$ is a smooth point of $X$ and $d\Psi_u$ is onto $T_xX$, the form $\sum_ku_k\,d\log z_k$ vanishes on $T_xX$. The $u$ with this property form a linear space $N_x$ of dimension $k$, because the forms $d\log z_k$ span $T_x^*X$. The set $\Psi^{-1}(x)\cap U_0$ is closed in $U_0$, each of its components has dimension at least $k$, and it is contained in $N_x\cap U_0$, which is irreducible of dimension $k$. Hence the two sets are equal, and $\Psi$ is constant on $N_x$ where it is defined. Fix a general $u$ and $\Lambda=N_{\Psi(u)}$; every $\ell_i$ is nonzero at $u\in\Lambda$.
+
+\emph{Classes.} Partition the rows into classes $C_1,\dots,C_p$ of rows whose forms have proportional restrictions to $\Lambda$. Each $\Psi_k|_\Lambda=\lambda_k\prod_i(\ell_i|_\Lambda)^{b_{ik}}$ is a nonzero constant, and non-proportional linear forms are non-associate primes, so $\sum_{i\in C_j}b_{ik}=0$ for all $j$ and $k$: the rows of each class sum to zero. As the rows are nonzero and pairwise non-proportional, the rows of $C_j$ span a space of dimension $r_j\ge2$.
+
+\emph{Hyperplanes.} Let $K_j$ be the common kernel of the forms of $C_j$, of codimension $r_j$. Then $h_j=\Lambda\cap K_j$ is a hyperplane of $\Lambda$, and $\bigcap_jh_j\subseteq\ker B=0$. So $k$ of them, say $h_1,\dots,h_k$, are independent. The dual basis $e_1,\dots,e_k$ of $\Lambda$ has $e_i\in M_i:=\bigcap_{j\le k,\,j\ne i}K_j$ (with $M_1=\C^r$ if $k=1$), so $u\in\Lambda\subseteq M_1+\dots+M_k$. The partition and the chosen classes take finitely many values as $u$ varies over a dense set, so for one choice $M_1+\dots+M_k=\C^r$.
+
+\emph{Count.} For that choice put $K_0=\bigcap_{j\le k}K_j$. For $i'\ne i$, $M_{i'}\subseteq K_i$; hence $\C^r=M_i+K_i$, and $M_i\cap K_i=K_0$, so $\dim M_i/K_0=r_i$. The sum of the $M_i/K_0$ is direct, since $M_i\cap\sum_{i'\ne i}M_{i'}\subseteq M_i\cap K_i=K_0$. Therefore $r\ge r-\dim K_0=\sum_{i\le k}r_i\ge2k=2(r-d)$. \fin
+
+\textbf{Corollary 6.5.} \emph{Let $X\subseteq(\C^*)^r$ be a closed irreducible subvariety of ML degree one on which no nontrivial character $z^v$, $v\in\Z^r$, is constant. Then $r\le2\dim X$.}
+
+\pf Take $\lambda$, $B$ as above. Delete the zero rows of $B$, and replace each maximal set of mutually proportional rows $c_1b,\dots,c_qb$, with $b$ a primitive integer vector, by the single row $(\sum c_i)b$, or delete it if $\sum c_i=0$. This multiplies each $\Psi_k$ by a constant and keeps the column sums zero. If $Bv=0$ for some nonzero $v\in\Z^r$, then $\prod_k\Psi_k^{v_k}$ is constant, so $z^v$ is constant on $X$. Hence $B$ has rank $r$ and Lemma 6.4 applies. \fin
+
+Equality holds for $\M_{0,4}\subset(\C^*)^2$ and, by Theorem C, for the varieties $M_G$ of $3$-trees. The reduced matrix in this proof is the irreducible configuration of Curran and Cattani [13]. The cases of equality in Lemma 6.4 are classified in [14, Proposition 4.17]: for even $r$ the configuration is a join of $r/2$ configurations of codimension two. Section 6.2 uses the corresponding splitting, read off from the proof above.
+
+\textbf{Proof of Theorem R.} Let $r=\dim\K_G=|G|-\kappa(G)$, let $u_1,\dots,u_r$ be a basis of the lattice $\K_G\cap\Z^{G}$, and let $\phi\colon\M_{0,n}\to(\C^*)^r$ have coordinates $\prod_{ij\in G}(x_i-x_j)^{u_{l,ij}}$, so that $M_G$ is the closure of its image [1, Section 5]. For $s=\sum_lt_lu_l$ we have $dL_G(s)=\phi^*\omega_s$ with $\omega_s=\sum_lt_l\,d\log z_l$ [1, Lemma 2.4]. Since $G$ is copious, $S_G(x)$ has rank $\kappa(G)+n-3$ for generic $x$, so the forms $dL_G(u_l)$ span the cotangent space there, $\phi$ is generically finite of some degree $\delta$, and $\dim M_G=n-3$.
+
+No nontrivial character is constant on $M_G$: a character pulls back to $\prod(x_i-x_j)^{w_{ij}}$ with $w\in\K_G\cap\Z^G$ nonzero, and the differences $x_i-x_j$ are pairwise non-associate primes.
+
+Let $\mathcal C$ be the set of pairs $(s,z)$ with $z$ a smooth point of $M_G$ and $\omega_s$ zero on $T_zM_G$. It is a vector bundle of rank $r-n+3$ over the smooth locus, irreducible of dimension $r$, and the ML degree $\nu$ of $M_G$ is the degree of $\mathcal C\to\K_G$. Choose a dense open subset $V$ of the smooth locus of $M_G$ over which $\phi$ is finite and \'etale of degree $\delta$ and such that $S_G$ has its generic rank on $U=\phi^{-1}(V)$. For $x\in U$, $(s,x)\in\V_G$ if and only if $(s,\phi(x))\in\mathcal C$. Since $\V_G\to\K_G$ is dominant, so is $\mathcal C\to\K_G$, and $\nu\ge1$. The part of $\mathcal C$ over the complement of $V$ has dimension less than $r$, so for general $s$ all $\nu$ critical points of $\omega_s$ lie in $V$, and their $\delta\nu$ preimages are points of $\V_G$ over $s$. Hence $\mu(G)\ge\delta\nu$, and $\mu(G)=1$ gives $\nu=1$. Corollary 6.5 gives $r\le2(n-3)$. Finally $\kappa(G)\le n$, and a copious graph is connected: if $G$ had components with $n_1,\dots,n_c$ vertices, $c\ge2$, then $\phi$ would factor through a variety of dimension $\sum_i\max(0,n_i-3)<n-3$. So $\kappa(G)=n-1$ if $G$ is bipartite. \fin
+
+\textbf{6.2 The equality case.} For a $4$-set $Q$ of vertices let $\K_Q$ be the space of balanced weights on the complete graph on $Q$: opposite pairs have equal weight and the three weights sum to zero, so $\dim\K_Q=2$. Let $c_Q$ be a cross-ratio of the four points of $Q$. As in the proof of Lemma 3.3, for $s\in\K_Q$ with weights $\alpha,\beta,-\alpha-\beta$ on the three matchings, $L(s)=\alpha\log c_Q+\beta\log(1-c_Q)$ up to a constant, for a suitable choice of $c_Q$. A \emph{potential} on a graph $H$ is a function on its edges of the form $y_{uv}=\pi_u+\pi_v$. The potentials are the edge functions orthogonal to $\K_H$. If every component of $H$ contains a triangle, $\pi$ is determined by $y$ and the potentials form a space of dimension $|V(H)|$.
+
+\textbf{Lemma 6.6} (isotropic planes). \emph{Let $n\ge5$ and let $a,b$ be linearly independent complex balanced weights on $K_n$ such that $\omega_a\wedge\omega_b=0$ on $\M_{0,n}$, where $\omega_a=\sum_{ij}a_{ij}\,d\log(x_i-x_j)$. Then $a$ and $b$ span $\K_Q\otimes\C$ for a $4$-set $Q$.}
+
+\pf Put $u_e=(a_e,b_e)\in\C^2$ for a pair $e$, and write $[e,e']=\det(u_e,u_{e'})$. Fix a vertex $p$ and place $x_p$ at infinity; on the space of $n-1$ distinct points of $\C$ the forms become $\sum a_{ij}\,d\log(x_i-x_j)$ over the pairs avoiding $p$. The residue of $\omega_a\wedge\omega_b$ along $x_i=x_j$ is
+\[ \sum_{kl}[ij,kl]\,d\log(x_k-x_l)+\sum_k\bigl([ij,ik]+[ij,jk]\bigr)\,d\log(x_i-x_k), \]
+the first sum over the pairs disjoint from $ij$. The forms that occur are logarithmic differentials of distinct hyperplanes of $\{x_i=x_j\}$, so they are linearly independent and every coefficient vanishes. Letting $p$ vary we get: (D) $[e,e']=0$ for disjoint pairs $e,e'$; (T) for every triangle $T$, with $S_T=\sum_{e\subset T}u_e$, we have $\det(u_e,S_T)=0$ for each $e\subset T$, so $S_T=0$ or the three vectors $u_e$ lie on one line.
+
+The $u_e$ span $\C^2$. Take $e,e'$ with $[e,e']\ne0$. By (D) they meet: $e=ij$, $e'=ik$. By (T), $u_{jk}=-u_{ij}-u_{ik}$, which is parallel to neither. Let $f$ be a pair with $u_f\ne0$ not inside $\{i,j,k\}$. By (D) it is not disjoint from the triangle, since $u_{ij},u_{ik},u_{jk}$ are pairwise non-parallel; say $f=il$. Then $u_{il}=\lambda u_{jk}$ by (D), with $\lambda\ne0$. By (T) on $ijl$, $u_{jl}=-u_{ij}-u_{il}=(\lambda-1)u_{ij}+\lambda u_{ik}$, and by (D) $u_{jl}$ is parallel to $u_{ik}$, so $\lambda=1$. Hence $u_{il}=u_{jk}$, $u_{jl}=u_{ik}$, and by (T) on $ikl$, $u_{kl}=u_{ij}$. The same argument applies to any vertex of the triangle in place of $i$. A second outside vertex $l'$ carrying a nonzero pair would give $u_{jl'}=u_{ik}$, and the disjoint pairs $il$, $jl'$ would contradict (D). If no such $f$ exists, balance at $i$ gives $u_{ij}+u_{ik}=0$, which is false. So $a$ and $b$ are supported on the pairs of $Q=\{i,j,k,l\}$, with equal weights on opposite pairs and sum zero. \fin
+
+\textbf{Proposition 6.7.} \emph{Let $G$ be a copious graph on $n\ge5$ vertices with $\mu(G)=1$ and $3n-6$ edges. Then there are distinct $4$-sets $Q_1,\dots,Q_{n-3}$ of vertices such that $G$ is the union of the complete graphs on the $Q_i$, $\K_G=\bigoplus_i\K_{Q_i}$, and the map $(c_{Q_1},\dots,c_{Q_{n-3}})\colon\M_{0,n}\to(\PP^1)^{n-3}$ is birational.}
+
+\pf By Theorem R, $\kappa(G)=n$ and $r=\dim\K_G=2(n-3)$, so equality holds in Lemma 6.4 for the reduced Horn matrix of $M_G$, with $d=k=n-3$. The count in that proof gives $r\ge r-\dim K_0=\sum_{i\le k}r_i\ge2k=r$. So $K_0=0$, every $r_i=2$, and $\C^r=M_1\oplus\dots\oplus M_k$ with $\dim M_i=2$. The points $u$ admitting a choice of partition and classes for which $M_1+\dots+M_k\ne\C^r$ lie in finitely many proper subspaces. So one choice with $M_1\oplus\dots\oplus M_k=\C^r$ occurs on a Zariski dense set of $u$, and for these $u$ the fibre $\Lambda$ has a basis $e_1,\dots,e_k$ with $e_i\in M_i$. Identify $\C^r$ with $\K_G\otimes\C$ by the basis $u_1,\dots,u_r$. As $\delta=1$, the fibre through $\Psi(u)=\phi(x)$ is $N_x=\{s:dL_G(s)=0\text{ at }x\}$ for general $x\in\M_{0,n}$. The condition $N_x\cap M_i\ne0$ is closed on the open set where $\dim N_x=k$, and holds on a dense set, so it holds for general $x$. Hence for a basis $a,b$ of $M_i$ the forms $\omega_a=dL_G(a)$ and $\omega_b=dL_G(b)$ are proportional at a general point, and $\omega_a\wedge\omega_b=0$. By Lemma 6.6, $M_i=\K_{Q_i}\otimes\C$ for a $4$-set $Q_i$.
+
+So $\K_{Q_i}\subseteq\K_G$. A general element of $\K_{Q_i}$ is nonzero on all six pairs, so these are edges of $G$. The sum is direct, so the $Q_i$ are distinct. Let $G_0$ be the union of the complete graphs on the $Q_i$, on $v_0$ vertices. Then $\K_{G_0}=\K_G$, and $\dim\K_{G_0}=|G_0|-v_0$ because every component of $G_0$ contains a triangle; so $|G_0|=2n-6+v_0$. If $v_0<n$, the functions $\phi$ do not depend on the position of some vertex and $\phi$ is not generically finite. So $v_0=n$, $|G_0|=3n-6$ and $G_0=G$.
+
+The characters of the lattice $\bigoplus_i(\K_{Q_i}\cap\Z^G)$ are monomials in the $c_{Q_i}$ and $1-c_{Q_i}$, and this lattice has finite index in $\K_G\cap\Z^G$. Since $\phi$ is generically finite, the $c_{Q_i}$ are algebraically independent and $f=(c_{Q_i})_i$ is dominant. For $s=\sum_is_i$ with $s_i\in\K_{Q_i}$ of weights $\alpha_i,\beta_i$, we have $dL_G(s)=\sum_ig_i\,dc_{Q_i}$ with $g_i=\alpha_i/c_{Q_i}-\beta_i/(1-c_{Q_i})$. For general $s$ the point $\gamma=(\alpha_i/(\alpha_i+\beta_i))_i$ is general, and every point of $f^{-1}(\gamma)$ is a critical point of $L_G(s)$. So $\deg f\le\mu(G)=1$. \fin
+
+\textbf{Tight families.} Let $V$ be a set of $n\ge4$ points and $\overline{\M}_{0,V}$ the moduli space of stable $V$-pointed curves of genus zero [16]. A family $F$ of $n-3$ distinct $4$-subsets of $V$ is \emph{birational} if the morphism $f_F=(c_Q)_{Q\in F}\colon\overline{\M}_{0,V}\to(\PP^1)^F$ is birational; here $c_Q$ is the forgetful map to $\overline{\M}_{0,Q}=\PP^1$. Let $G_F$ be the union of the complete graphs on the members of $F$. For a birational family: (a) every point of $V$ lies in a member, since otherwise $f_F$ has fibres of positive dimension; (b) the spaces $\K_Q$, $Q\in F$, are linearly independent, since $\sum_Qs_Q=0$ gives $\sum_Qg_Q\,dc_Q=0$ and each $g_Q$ then vanishes identically. Call $F$ \emph{tight} if it is birational and $\K_{G_F}=\bigoplus_{Q\in F}\K_Q$. Let $Y_F$ be the space of edge functions on $G_F$ that are potentials on each member of $F$; it is the orthogonal complement of $\bigoplus_Q\K_Q$ and contains the potentials of $G_F$, a space of dimension $n$ by (a). So: (c) a birational family $F$ is tight if and only if every element of $Y_F$ is a potential of $G_F$, if and only if $|G_F|=3n-6$. Proposition 6.7 says that the family $\{Q_i\}$ is tight with $G_F=G$.
+
+We use the following facts on a $3$-tree $T$ on $m\ge4$ vertices, each proved by induction along a construction of $T$, in which a new vertex $z$ attached to a triangle $\tau$ lies in the single $4$-clique $\tau\cup z$: $T$ has exactly $m-3$ cliques of size $4$; every triangle lies in one; the graph $\Gamma$ on the $4$-cliques, adjacent when they share a triangle, is connected; a simplicial vertex lies in exactly one $4$-clique; the family of $4$-cliques is birational, because $c_{\tau\cup z}$ is a M\"obius function of $x_z$. Conversely: (d) if $F$ consists of $n-3$ distinct $4$-sets covering $n$ points and $\Gamma(F)$ is connected, then $G_F$ is a $3$-tree. Indeed, order $F$ so that each member shares a triangle with an earlier one; each step adds at most one new point, and $n$ points are reached, so each step adds exactly one point, joined to a triangle.
+
+\textbf{Cuts.} For $S\subset V$ with $2\le|S|\le n-2$ let $D_S\cong\overline{\M}_{0,S\cup\bullet}\times\overline{\M}_{0,S^c\cup\bullet}$ be the boundary divisor of $\overline{\M}_{0,V}$ [16]. On $D_S$ the function $c_Q$ is constant if $|Q\cap S|=2$; it is the cross-ratio of $\bar Q=(Q\cap S)\cup\{\bullet\}$, or of $\bar Q=Q$, on the first factor if $|Q\cap S|\ge3$; and similarly on the second factor if $|Q\cap S|\le1$. Write $I_S$ and $J_S$ for these two sets of members of $F$, and $F_S$, $F_{S^c}$ for the families of the sets $\bar Q$.
+
+\textbf{Lemma 6.8} (cuts). \emph{Let $F$ be birational, $n\ge5$. For each $Q_0\in F$ and each splitting $ab|cd$ of $Q_0$ there is exactly one $S$ with $S\cap Q_0=\{a,b\}$ such that $D_S$ maps onto the divisor $\Delta=\{c_{Q_0}=v\}$, where $v$ is the value belonging to the splitting. For this $S$: no other member of $F$ meets $S$ in exactly two points; $|I_S|=|S|-2$ and $|J_S|=|S^c|-2$; $F_S$ is birational if $|S|\ge3$, and $F_{S^c}$ is birational if $|S^c|\ge3$.} We call $S|S^c$ the \emph{cut} of $(Q_0,ab|cd)$.
+
+\pf $f_F$ is a birational morphism of smooth projective varieties. Its inverse is defined outside a closed set $B$ of codimension at least $2$ in the target, because the target is smooth and the source is projective, and $f_F$ is an isomorphism over the complement of $B$ by Zariski's main theorem [17, III.11.4]. So exactly one prime divisor $\tilde\Delta$ maps onto $\Delta$. It lies in $f_F^{-1}(\Delta)$, which is the union of the divisors $D_S$ with $S\cap Q_0=\{a,b\}$. So $\tilde\Delta=D_S$ for exactly one such $S$. If another member met $S$ in two points, the image of $D_S$ would have codimension $2$. The map $D_S\to\Delta\cong(\PP^1)^{n-4}$ is the product of the maps of $F_S$ and $F_{S^c}$ and is birational. So $|I_S|\le|S|-2$ and $|J_S|\le|S^c|-2$, the sum is $n-4$, and both factors are birational; in particular the sets $\bar Q$ are distinct. \fin
+
+\textbf{Lemma 6.9} (smaller cuts). \emph{Let $S|S^c$ be the cut of $(Q_0,ab|cd)$ with $a,b\in S$ and $|S|\ge3$. Let $R\subsetneq S$, $|R|\ge2$, be such that the boundary divisor $D^S_R$ of $\overline{\M}_{0,S\cup\bullet}$ maps onto a coordinate divisor $\{c_{\bar Q}=v'\}$ under $f_{F_S}$. If $\{a,b\}\not\subseteq R$, then $R|R^c$ is a cut of $F$.}
+
+\pf The set $W=D_R\cap D_S=D^S_R\times\overline{\M}_{0,S^c\cup\bullet}$ maps onto $Z=\Delta\cap\{c_Q=v'\}$, which is irreducible of codimension $2$. Since $R\subset S$ splits $\bar Q$ and does not contain $\bullet$, it meets $Q$ in two points, and $f_F(D_R)$ is an irreducible closed subset of the divisor $\Delta'=\{c_Q=v'\}$ containing $Z$. So $f_F(D_R)$ is $Z$ or $\Delta'$. If it is $Z$, then $c_{Q_0}$ is constant on $D_R$, so $|R\cap Q_0|=2$, and as $S\cap Q_0=\{a,b\}$ this gives $\{a,b\}\subseteq R$. Otherwise $D_R$ maps onto $\Delta'$, and $R|R^c$ is the cut of $Q$ for the splitting $R\cap Q\,|\,Q\setminus R$. \fin
+
+\textbf{Lemma 6.10} (restriction). \emph{Let $F$ be tight and let $S|S^c$ be a cut with $|S|\ge3$ and $|S^c|\ge3$. Then $F_S$ is tight.}
+
+\pf $F_S$ is birational by Lemma 6.8; by (c) it suffices to show that every $y'\in Y_{F_S}$ is a potential. Let the cut belong to $Q_0=abcd$ with $a,b\in S$. Members of $I_S$ have at most one point outside $S$ and members of $J_S$ at most one point in $S$. So an edge of $G_F$ inside $S$ lies in a member of $I_S$ or is $ab$, and an edge inside $S^c$ lies in a member of $J_S$ or is $cd$. Let $N$ be the set of $p\in S$ adjacent to $\bullet$ in $G_{F_S}$. Define $y$ on the edges of $G_F$, with a constant $\kappa$ to be chosen: $y_{pq}=y'_{pq}$ for an edge inside $S$ in a member of $I_S$; $y_{pw}=v_p$ for every edge from $p\in S$ to $S^c$, where $v_p=y'_{p\bullet}$ if $p\in N$ and $v_p$ is a free constant otherwise; $y=2\kappa$ on every edge inside $S^c$; and $y_{ab}=v_a+v_b-2\kappa$ if $ab$ lies in no member of $I_S$.
+
+On a member $\{p,q,r,w\}$ of $I_S$ with $w\notin S$, $y$ is $y'$ on $\{p,q,r,\bullet\}$, a potential; on a member inside $S$, $y=y'$. On a member $\{p,w,w',w''\}$ of $J_S$, $y$ is the potential $(v_p-\kappa,\kappa,\kappa,\kappa)$, and on a member inside $S^c$ it is constant. On $Q_0$ we have $y_{ac}=y_{ad}=v_a$, $y_{bc}=y_{bd}=v_b$, $y_{cd}=2\kappa$, and $y$ is a potential if and only if $y_{ab}+2\kappa=v_a+v_b$. If $ab$ lies in a member of $I_S$, choose $\kappa$ so that this holds. So $y\in Y_F$, and $y$ is a potential $\pi$ of $G_F$ because $F$ is tight. By (a) for $F_{S^c}$, every $w\in S^c$ lies in a member of $J_S$, hence in a triangle inside $S^c$ on which $y=2\kappa$; so $\pi_w=\kappa$ on $S^c$. Then $y'_{pq}=\pi_p+\pi_q$ on the edges inside $S$, and $y'_{p\bullet}=v_p=\pi_p+\kappa$ for $p\in N$, because $p$ then has a neighbour in $S^c$. So $y'$ is the potential $(\pi|_S,\kappa)$. \fin
+
+\textbf{Lemma 6.11} (contraction). \emph{Let $F$ be tight, $n\ge5$, and let $\{a,b\}\,|\,V\setminus\{a,b\}$ be the cut of $(Q_0,ab|cd)$. Then the family $F'=F_{V\setminus\{a,b\}}$, consisting of the members other than $Q_0$ with $a$ and $b$ identified to $\bullet$, is tight. Moreover $a$ and $b$ have no common neighbour other than $c,d$, and $\bullet cd$ is a triangle of $G_{F'}$.}
+
+\pf $F'$ is birational by Lemma 6.8, and only $Q_0$ contains both $a$ and $b$. Let $y'\in Y_{F'}$. Put $y_{uv}=y'_{\bar u\bar v}$ on every edge $uv$ of $G_F$ that lies in a member other than $Q_0$. On the other edges of $Q_0$ define $y$ by a potential $\pi^0$ of $Q_0$ with $\pi^0_a=\pi^0_b$ that agrees with the values already given; these impose at most the conditions $\pi^0_a+\pi^0_c=y'_{\bullet c}$, $\pi^0_a+\pi^0_d=y'_{\bullet d}$, $\pi^0_c+\pi^0_d=y'_{cd}$, which are solvable. Then $y\in Y_F$, so $y$ is a potential $\pi$ of $G_F$, equal to $\pi^0$ on $Q_0$; so $\pi_a=\pi_b$ and $y'$ is a potential. By (c), $F'$ is tight and $|G_{F'}|=3n-9$.
+
+The edges of $G_{F'}$ are the images of the edges of $G_F$ lying in a member other than $Q_0$, and two such edges have the same image if and only if they are $az$, $bz$. Let $P$ be the set of edges of $Q_0$ other than $ab$ lying in no other member. Then
+\[ 3=|G_F|-|G_{F'}|=1+\ell_c+\ell_d+m+[cd\in P], \]
+where $m$ is the number of common neighbours of $a,b$ outside $Q_0$, and for $z\in\{c,d\}$, $\ell_z=2$ if both $az,bz$ are in $P$ and $\ell_z=1$ otherwise. So $m=0$, $cd\notin P$ and $\ell_c=\ell_d=1$: the edges $cd$, $\bullet c$, $\bullet d$ are in $G_{F'}$. \fin
+
+\textbf{Theorem 6.12.} \emph{If $F$ is a tight family on $n$ points, then $G_F$ is a $3$-tree and $F$ is the set of its $4$-cliques.}
+
+\pf Induction on $n$; the case $n=4$ is clear. Let $n\ge5$. The second assertion follows from the first, since a $3$-tree has $n-3$ cliques of size $4$.
+
+\emph{A cut with a side of size $2$ exists.} Among all cuts take one with a side $S$ of least size, the cut of $(Q_0,ab|cd)$ with $a,b\in S$. Suppose $|S|\ge3$; then $|S^c|\ge3$. If $|S|=3$, then $S=\{a,b,z\}$ and $F_S$ is the single set $S\cup\bullet$. The boundary point $D^S_R$ with $R=\{a,z\}$ maps onto a coordinate point, and by Lemma 6.9, $R$ is a side of a cut. If $|S|\ge4$, then $F_S$ is tight by Lemma 6.10, on $|S|+1<n$ points (as $|S^c|\ge3$), so $G_{F_S}$ is a $3$-tree on at least $5$ vertices whose $4$-cliques are the members of $F_S$. By (F1) it has a simplicial vertex $x\ne\bullet$, in exactly one member $\{x,p,q,r\}$. For $p'\in\{p,q,r\}$, $p'\ne\bullet$, put $R=\{x,p'\}$. On $D^S_R$ the other members of $F_S$ restrict to the $4$-cliques of the $3$-tree $G_{F_S}-x$, a birational family, so $D^S_R$ maps onto a coordinate divisor. There are at least two choices of $p'$ and at most one has $R=\{a,b\}$, so by Lemma 6.9 some $R=\{x,p'\}$ is a side of a cut. Both cases contradict the choice of $S$.
+
+\emph{Conclusion.} Let $\{a,b\}\,|\,V\setminus\{a,b\}$ be the cut of $(Q_0,ab|cd)$. By Lemma 6.11 and induction, $G_{F'}$ is a $3$-tree whose $4$-cliques are the members of $F'$. The triangle $\bullet cd$ lies in a $4$-clique $\{\bullet,c,d,z\}$, so a member $\{a,c,d,z\}$ or $\{b,c,d,z\}$ of $F$ shares a triangle with $Q_0$. Let two members of $F'$ share a triangle $\tau$. If $\bullet\notin\tau$, or both come from members of $F$ containing $a$, or both from members containing $b$, then the corresponding members of $F$ share a triangle. Otherwise they come from $\{a,u,v,z\}$ and $\{b,u,v,z'\}$, where $u,v$ are common neighbours of $a$ and $b$; so $\{u,v\}=\{c,d\}$ and both share a triangle with $Q_0$. Since $\Gamma(F')$ is connected, so is $\Gamma(F)$, and $G_F$ is a $3$-tree by (a) and (d). \fin
+
+\textbf{Proof of Theorem S.} For $n=4$ the graph is $K_4$. For $n\ge5$, Proposition 6.7 gives a tight family $F$ with $G_F=G$, and Theorem 6.12 applies. The converse is Theorem C. \fin
+
+The statement ``$n-3$ distinct $4$-sets with linearly independent spaces $\K_Q$ and $3n-6$ edges in their union form a $3$-tree'' is false without birationality: for $n=11$ the seven sets $0124$, $0145$, $2345$, $1346$, $0256$, $0135$, $0246$ have independent spaces spanning $\K_{K_7}$, and with a disjoint eighth set they give $27$ edges. It holds for $n\le9$ by exhaustive enumeration (\texttt{quad\_search.py}), which with Proposition 6.7 gives Theorem S for $n\le9$ without Lemmas 6.8--6.11.
+
+\textbf{Question K.} \emph{Does every copious graph with at least $3n-5$ edges have a copious vertex deletion?}
+
+By Theorem A, a positive answer would give a second proof of the edge bound. It holds for $n\le9$, certified by the census of Section 8. A deletion $G-v$ of such a graph can have minimum degree $3$, be connected and non-bipartite, and still fail to be copious.
+
+\section*{7\quad Bipyramids and joins}
+In this section $\mu(G)$ denotes the number of critical points of $L_G$ on $\M_{0,n}$ for generic $s\in\K_G$; for copious $G$ this is the ML degree [1, Definition 3.2]. We use [1, Theorem 5.3]: if $G$ is topologically copious and $M_G$ is smooth, then $\mu(G)=(-1)^{n-3}\chi(M_G)$. Its proof uses Huh's theorem [6] and the fact that $M_G\setminus\M_{0,n}$ has dimension less than $n-3$, so that for generic $s$ all critical points on $M_G$ lie in $\M_{0,n}$; copiousness is not used. When $M_G$ is smooth and $\M_{0,n}\to M_G$ is an open embedding, the logarithmic differentials of the torus coordinates span the cotangent space of $M_G$ at every point, so the critical points over $\M_{0,n}$ form a vector bundle over $\M_{0,n}$. Hence $S_G(x)$ has constant rank on $\M_{0,n}$, the critical incidence variety is $\V_G$, and $N(G)=\Ns(G)=\mus(G)$ for the graphs of Theorems H and I.
+
+\textbf{7.1 Bipyramids.} Let $G$ have apices $1,2$ and rim cycle $3,\dots,n$ of length $m=n-2\ge3$. By [1, Proposition 8.5], $G$ is topologically copious. Fix $x_1=\infty$, $x_2=0$, $x_3=1$, and write $d_i=x_i-x_{i+1}$ for $i=3,\dots,n$, with $x_{n+1}=x_3$, so that $\sum_id_i=0$.
+
+\textbf{Lemma 7.1.} \emph{The generalized cross-ratios of $G$ are the monomials $\prod_{i\ge4}x_i^{a_i}\prod_id_i^{b_i}$ with $a_i,b_i\in\Z$ and $\sum_ib_i=0$.}
+
+\pf Let $c_i$, $a_i$ be the weights of the edges from the rim vertex $i$ to the apices $1$, $2$, and $b_i$ the weight of the rim edge $\{i,i+1\}$. Momentum conservation reads $a_i+c_i+b_{i-1}+b_i=0$ at the rim vertices and $\sum a_i=\sum c_i=0$ at the apices. Summing the rim equations gives $\sum b_i=0$. Conversely, integers $a_4,\dots,a_n$ and $b_i$ with $\sum b_i=0$ determine $a_3$ and all $c_i$ uniquely. In the chosen gauge the factors $x_1-x_i$ cancel and $x_3=1$. \fin
+
+Let $V=\{d\in\C^m:\sum d_i=0\}$ and let $T'=\{[e]\in\PP^{m-1}:e_i\ne0\text{ for all }i\}$, a torus of dimension $m-1$. Then $M_G$ is the closure of the set of points $(x,[d(x)])$, $x\in\M_{0,n}$, in the product of the torus $(\C^*)^{m-1}$ with coordinates $x_4,\dots,x_n$ and $T'$; the closure lies in $(\C^*)^{m-1}\times(\PP(V)\cap T')$.
+
+\textbf{Lemma 7.2.} \emph{$M_G$ is the blow-up of $\C^{m-1}$ at the point $x=(1,\dots,1)$, with the hyperplanes $x_i=0$ and the strict transforms of the hyperplanes $d_i=0$ removed. It is smooth, and $M_G=U\sqcup B$ with
+\[ U=\{x\in(\C^*)^{m-1}:d_i(x)\ne0\text{ for all }i\},\qquad B=\{[e]\in\PP(V):e_i\ne0\text{ for all }i\}, \]
+where $B$ is closed in $M_G$ and $U$ is its open complement.}
+
+\pf The map $x\mapsto d(x)$ is an affine isomorphism from $\C^{m-1}$ to $V$ taking $(1,\dots,1)$ to the origin. The set $\{(x,[e]):d(x)\in\C e\}$ is the blow-up of $\C^{m-1}$ at that point. Its intersection $W^\circ$ with the product of the two tori is closed in that product, irreducible, and contains the image of $\M_{0,n}$ as a non-empty open subset. Hence $W^\circ=M_G$. A point of $W^\circ$ with $x\ne(1,\dots,1)$ has $[e]=[d(x)]$ and all $d_i(x)\ne0$; these form $U$. The points with $x=(1,\dots,1)$ form the exceptional locus $B$, which is closed. \fin
+
+\textbf{Proof of Theorem H.} We use the following standard fact. Let $\mathcal A$ be an arrangement of hyperplanes in $\C^d$ defined over $\Z$, with characteristic polynomial $\chi_{\mathcal A}(t)$. For all large primes $p$ and all powers $q$ of $p$ the complement has $\chi_{\mathcal A}(q)$ points over $\F_q$ [10, Theorem 2.2], and the Euler characteristic of the complex complement is $\chi_{\mathcal A}(1)$, since its Poincar\'e polynomial is $(-t)^d\chi_{\mathcal A}(-1/t)$ [11, Chapter 5]. So the Euler characteristic is the value at $q=1$ of the polynomial counting points over $\F_q$.
+
+Let $P(t)=(t-1)^m+(-1)^m(t-1)$ be the chromatic polynomial of the $m$-cycle. The set $U$ is the complement of a hyperplane arrangement in $\C^{m-1}$. Over $\F_q$ its points are the proper colourings of the cycle by the $q-1$ elements of $\F_q^*$ with $x_3=1$, so it has $P(q-1)/(q-1)$ points, and
+\[ \chi(U)=P'(0)=(-1)^{m-1}(m-1). \]
+The set $B$ is the complement of $m$ hyperplanes in $\PP^{m-2}$, hence the complement of $m-1$ hyperplanes in the affine space $\PP^{m-2}\setminus\{e_3=0\}$. Over $\F_q$ it has $P(q)/\bigl(q(q-1)\bigr)$ points, since the vectors of $(\F_q^*)^m$ with sum zero number $P(q)/q$. Hence
+\[ \chi(B)=P'(1)=(-1)^m. \]
+Since $U$ is open with closed complement $B$, additivity gives $\chi(M_G)=(-1)^{m-1}(m-2)$, and [1, Theorem 5.3] gives $\mu(G)=m-2=n-4$. For $n\ge6$ this is positive, and no edge is forced zero because $G-e$ is connected and contains a triangle for every edge $e$; so $G$ is copious by Lemma 2.1 and the discussion before 7.1. For $n=5$ the count is $1$ and $G=K_5-e$. \fin
+
+Theorem H also follows from Theorem I(ii), with $A$ the rim cycle and $B$ the two apices, together with [1, Proposition 8.8], which evaluates the absolute value of the right-hand side of $(*)$ for the bipyramid as $n-4$. The number of $\F_q$-points of $M_G$ is
+\[ \frac{(q-2)^m+(-1)^m(q-2)}{q-1}+\frac{(q-1)^{m-1}+(-1)^m}{q}, \]
+an instance of Yang's formula for the class of $M_{0,G}$ [5, Theorem E]. For $n=6$ it is $q^3-6q^2+14q-11$.
+
+\textbf{7.2 Joins with an internal edge.} Let $G=A*B$ and let $pq$ be an edge of $A$. Choose $b\in B$ and put $a=p$. In a proper configuration the points $a,q,b$ are pairwise distinct, so there is a unique representative with $x_b=\infty$, $x_a=0$, $x_q=1$. Write $r_i=x_i$ for $i\in A$ and $s_j=1/x_j$ for $j\in B$; these are finite because no point of $A$ equals $x_b$ and no point of $B$ equals $x_a$. Thus $M_{0,G}$ is the open subset of the affine space with coordinates $r_i$ ($i\in A\setminus\{a,q\}$) and $s_j$ ($j\in B\setminus\{b\}$) on which
+\[ r_i-r_{i'}\ne0\ (ii'\in A),\qquad s_j-s_{j'}\ne0\ (jj'\in B),\qquad 1-r_is_j\ne0\ (i\in A,\ j\in B). \]
+It is smooth and irreducible of dimension $n-3$ and contains $\M_{0,n}$ as a dense open subset.
+
+\textbf{Lemma 7.3.} \emph{The functions $U_{ii'}=r_i-r_{i'}$ ($ii'\in A$, $ii'\ne pq$), $V_{jj'}=s_j-s_{j'}$ ($jj'\in B$) and $Z_{ij}=1-r_is_j$ ($i\in A\setminus\{a\}$, $j\in B\setminus\{b\}$) are generalized cross-ratios and form a basis of the kinematic lattice. Hence $M_G$ is the closure of the image of $\M_{0,n}$ under $\Phi=(U,V,Z)$.}
+
+\pf With columns $(1,r_i)$ for $A$ and $(s_j,1)$ for $B$, the brackets of the edges are $r_{i'}-r_i$, $s_j-s_{j'}$ and $1-r_is_j$, and $[ab]=[aj]=[ib]=[pq]=1$. A balanced monomial in the brackets therefore restricts to a Laurent monomial in $U,V,Z$. Conversely
+\[ U_{ii'}=\frac{[ii'][pb][qb]}{[pq][ib][i'b]},\qquad Z_{ij}=\frac{[ij][ab]}{[ib][aj]},\qquad V_{jj'}=\frac{[jj'][pq][ab]^2}{[aj][aj'][pb][qb]} \]
+up to sign, and each right-hand side is balanced at every vertex. So these functions generate the lattice of generalized cross-ratios. Their number is $|E(A)|-1+|E(B)|+(|A|-1)(|B|-1)=|G|-n$, the rank of the kinematic lattice, since $G$ contains a triangle and $\kappa(G)=n$. So they form a lattice basis. \fin
+
+\textbf{Proof of Theorem I.} Put $T_{ij}=1-Z_{ij}=r_is_j$, with $T_{aj}=T_{ib}=0$. Let $Y$ be the closure of $\Phi(\M_{0,n})$. Since $r_q-r_p=1$, for every $l\in B$
+\[ s_l=T_{ql}-T_{pl}. \]
+In case (i) let $jh$ be an edge of $B$. Then for every $i\in A$
+\[ r_i=\frac{T_{ij}-T_{ih}}{V_{jh}}, \]
+and $V_{jh}$ is invertible on the torus. In case (ii) $r_i$ is the sum of the $U_e$ along a path in $A$ from $a$ to $i$, with $U_{pq}=-1$. In both cases these formulas define a regular map $\rho$ from the torus to the affine space of the coordinates $(r,s)$, and $\rho\circ\Phi=\mathrm{id}$ on $M_{0,G}$, because the formulas are identities in $r,s$ wherever $\Phi$ is defined. The identities expressing each $U$, $V$, $Z$ through $\rho$ hold on $\Phi(\M_{0,n})$, hence on $Y$; so do the normalizations $r_a=0$, $r_q=1$, $s_b=0$ of $\rho(y)$. So every $y\in Y$ equals $\Phi(\rho(y))$, and since the coordinates of $y$ are non-zero, $\rho(y)$ lies in $M_{0,G}$. As $\M_{0,n}$ is dense in $M_{0,G}$, also $\Phi(M_{0,G})\subseteq Y$. Therefore $\Phi\colon M_{0,G}\to Y=M_G$ is an isomorphism with inverse $\rho$. In particular $\M_{0,n}\to M_G$ is an open embedding and $M_G$ is smooth.
+
+The graph contains the triangle $p,q,b$, so a proper configuration has at least three distinct points. Stratify $M_{0,G}$ by the partition of the vertex set into classes of coinciding points. The classes are independent sets, every partition into $s\ge3$ independent sets occurs, each stratum is locally closed and isomorphic to $\M_{0,s}$, with $\chi(\M_{0,s})=(-1)^{s-3}(s-3)!$. The Euler characteristic is additive over decompositions into locally closed subsets, which gives $(*)$; this is the computation of [5, Corollary F and Proposition 3.32]. The statement on critical points follows from [1, Theorem 5.3]. \fin
+
+For the bipyramid, with $B$ the two apices, the locus $s=0$ in $M_{0,G}$ is the set of configurations in which the apices coincide. It is the set $B$ of Lemma 7.2, and its complement is $U$.
+
+\textbf{7.3 The remaining joins.}
+
+\textbf{Proof of Proposition J.} Up to exchanging the factors, $B$ is independent with $k$ vertices and $A$ is either independent with $h$ vertices or has an edge and $c\ge2$ connected components.
+
+\emph{Both factors independent.} $G=K_{h,k}$. If $\min(h,k)\le2$, a vertex of the larger factor has degree at most two, and $G$ is not copious [1, Proposition 3.3]. If $h,k\ge3$, then by [1, Theorem 6.2] $M_G$ is the variety of $(h-1)\times(k-1)$ matrices $T=(r_is_j)$ of rank at most one with all entries different from $1$, which is singular at $T=0$.
+
+\emph{$A$ has an edge and $c\ge2$ components, $k=1$.} The vertex $b$ is universal. With $x_b=\infty$ the generalized cross-ratios are ratios of differences $r_i-r_{i'}$ on edges of $A$, which are unchanged when one component of $A$ is translated. So $\M_{0,n}\to M_G$ is not injective.
+
+\emph{$A$ has an edge and $c\ge2$ components, $k=2$.} Put the two vertices of $B$ at $\infty$ and $0$. Scaling the points of one component $D$ of $A$ by $\lambda$ adds $w\log\lambda$ to the potential, where $w$ is the sum of the weights of the edges inside $D$ and of the edges from $D$ to the vertex at $0$. A critical point requires $w=0$ for every component. Taking zero weights inside $A$ and opposite weights on two edges to $0$ from different components, balanced by the edges to $\infty$, shows that $w$ does not vanish identically on the kinematic space. So there is no critical point for generic kinematics, and $G$ is not copious.
+
+\emph{$A$ has an edge and $c\ge2$ components, $k\ge3$.} Let $pq$ be an edge of $A$ in the component $A_1$, $a=p$, $b\in B$, and normalize $x_b=\infty$, $r_a=0$, $r_q=1$ as in 7.2. Choose a root $a_l$ in each component $A_l$, with $a_1=a$, and write $r_i=\delta_i+y_l$ for $i\in A_l$, where $\delta_{a_l}=0$ and $y_1=0$. As in Lemma 7.3, whose proof does not use connectivity of $A$, the functions $U_{ii'}=r_i-r_{i'}=\delta_i-\delta_{i'}$ on the edges of $A$ other than $pq$ and $Z_{ij}=1-r_is_j$ form a basis of the kinematic lattice. Let $X$ be the set of triples $(\delta,s,y)$ with all $U$, $Z$ nonzero; it is an open subset of an affine space of dimension $(|A|-c-1)+(k-1)+(c-1)=n-3$, irreducible, and contains $\M_{0,n}$ as a dense open subset. Let $L$ be the $c\times(k-1)$ matrix with rows $L_1=s$ and $L_l=y_ls$ for $l\ge2$, so that $Z_{ij}=1-\delta_iL_{1j}$ for $i\in A_1$ and $Z_{ij}=1-\delta_iL_{1j}-L_{lj}$ for $i\in A_l$, $l\ge2$. The coordinates $\delta$ are recovered from $U$ by summing along paths inside components, $L_{1j}=s_j=T_{qj}-T_{pj}$ with $T=1-Z$, and $L_{lj}=T_{a_lj}$ for $l\ge2$. These formulas define a regular map $\lambda$ from the torus to the space of pairs $(\delta,L)$, a left inverse of the map $\Phi'=(U,Z)$ expressed in $(\delta,L)$. Let $\mathcal R$ be the set of pairs $(\delta,L)$ with $L$ of rank at most one and all $U$, $Z$ nonzero. It is an open subset of the product of an affine space of dimension $|A|-c-1$ with the variety of $c\times(k-1)$ matrices of rank at most one, which is irreducible of dimension $c+k-2$; so $\mathcal R$ is irreducible of dimension $n-3$, and the image of $X$ under $(\delta,s,y)\mapsto(\delta,L)$ is dense in it. The map $\Phi'$ is defined on $\mathcal R$ with $\lambda\circ\Phi'=\mathrm{id}$. Hence $\Phi'(\mathcal R)$ is the set of points $t$ of the torus with $\lambda(t)$ of rank at most one in $L$ and $\Phi'(\lambda(t))=t$, which is closed; it is therefore the closure $M_G$ of $\Phi'(\M_{0,n})$, and $M_G\cong\mathcal R$. Near a point with $L=0$, $\mathcal R$ is the product of a smooth variety, the $\delta$-coordinates, with the cone of $c\times(k-1)$ matrices of rank at most one at its vertex. Since $c\ge2$ and $k-1\ge2$ this cone is singular at the vertex, so $M_G$ is singular. \fin
+
+\textbf{Comparison with published data.} The data of [2] list $\mu(G)$ for the copious graphs with at most $8$ vertices: $2476$ rows, of which $699$ are joins. Of these, $678$ satisfy (i) or (ii) of Theorem I, $140$ of them without a universal vertex, and the right-hand side of $(*)$ equals the published $\mu(G)$ for all $678$. The other $21$ fall under the singular cases of Proposition J. For four of them the right-hand side of $(*)$ differs from $\mu(G)$: $K_{3,4}$, $K_{3,5}$, $K_{4,4}$, and the join of three independent vertices with $K_3\sqcup2K_1$.
+
+\section*{8\quad Computations and data}
+\textbf{Certificates for Theorems E and F.} The file \texttt{certificates.json} contains, for $F_4$, $A_2$, $C_2$ and for $F_5$, $A_3$, $C_3$, a certificate as in Lemma 2.4 with $k=1$ (over $\F_p$, $p=2147483629$, all weights nonzero), the elimination sequence of Section 5, and a certificate with $k=2$ for every one-edge extension ($p=31$ for $n=8$). The script \texttt{verify.py} uses only the Python standard library. It checks every condition of Lemma 2.4 and replays the eliminations in exact rational arithmetic, including the conditions of Corollary 3.2 at each step and the terminal conditions of Lemmas 3.3 and 3.4. It rejects eight corrupted certificates. The script \texttt{data\_rows.py} produces Table 1 from \texttt{Data8.csv}.
+
+\textbf{Independent recomputation.} The ML degrees of the three graphs and the $37$ extensions were recomputed with separately written code, as the degree of the critical ideal saturated by all differences $x_i-x_j$, with the Gr\"obner basis engine of Giac over $\Q$ and over several prime fields with random weights, and by numerical homotopy continuation. All values agree with Table 1. For the three graphs themselves these computations are evidence only, since a count at finitely many weights does not bound $\mu$ from above; the proof of $\mu\le1$ is Section 5. Small integer weights are often not generic, and the saturation must include the non-adjacent pairs: for $A_2$, saturating by edges only leaves a spurious solution with $x_6=x_7$. The computation was not repeated in \texttt{Macaulay2} or \texttt{Singular}; scripts for both are included and have not been run.
+
+\textbf{Census for $n\le9$.} Table 2 summarises a census of copious graphs. For $n\le8$ the counts of copious graphs and of graphs with $\mu=1$ agree with [1, Theorem 8.1 and Table 1]. Conjecture numbers refer to version 3 of [1]; row numbers refer to version 2 of [2], in which \texttt{Data8.csv} has $127{,}244$ bytes. For $n=9$ the universe is the $84{,}245$ graphs with minimum degree at least $3$.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{r|r|r|r|r|r|l}
+$n$ & copious & $|G|\ge3n-5$ & trilateration & copious deletion & $\mu=1$ & seeds with $\mu=1$, by $3n-6-|G|$\\\hline
+5 & 3 & 1 & 1 & 1 & 2 & 1: $\{1:1\}$\\
+6 & 15 & 4 & 4 & 4 & 8 & 3: $\{2:2,\ 3:1\}$\\
+7 & 129 & 35 & 34 & 35 & 40 & 12: $\{2:3,\ 3:9\}$\\
+8 & 2{,}328 & 691 & 640 & 691 & 332 & 75: $\{2:5,\ 3:18,\ 4:52\}$\\
+9 & 80{,}263 & 30{,}613 & 27{,}336 & 30{,}613 & 3{,}499 & 591: $\{2:11,\ 3:58,\ 4:158,\ 5:362,\ 6:2\}$
+\end{tabular}
+\caption{Copious graphs; those with at least $3n-5$ edges; of these, the trilateration graphs and the graphs with a copious vertex deletion; graphs with $\mu=1$; seeds with $\mu=1$ by edge deficit.}
+\end{table}
+
+\emph{Certification status for $n=9$.} The script \texttt{census\_check.py}, which uses only the Python standard library and the functions of \texttt{verify.py}, checks every record of the census. (i) Copious, at least $80{,}263$ graphs: for each, no edge is forced zero and there is a point as in Lemma 2.4, stored or constructed by the checker. (ii) Not copious, $3{,}982$ graphs: $421$ have a forced-zero edge or at most $\kappa+n-3$ edges, which is a proof; the other $3{,}561$ are classified by a rank test at three random points modulo a prime, which has one-sided error, and these verdicts are not certified. (iii) $\mu\ge2$: certified for $76{,}764$ graphs by two stored points as in Lemma 2.4. (iv) $\mu=1$: proved for all $3{,}499$ remaining graphs, for $3{,}496$ by star--triangle eliminations ending in Lemma 3.3 or 3.4 and for three by Proposition 6.3. (v) No graph in the census with $\mu=1$ has more than $21$ edges, as Theorem R requires. (vi) $72$ graphs are inclusion-maximal with $\mu=1$: the $58$ three-trees with $21$ edges, $11$ with $19$ edges and $3$ with $18$ edges. (vii) The column ``copious deletion'' is certified for the graphs with at least $3n-5$ edges: the checker constructs a point as in Lemma 2.4 for a vertex deletion of each of the $30{,}613$ graphs. The seed counts rely on (ii). An error in (ii) would mean that a copious graph is missing from the census; it would not affect the graphs listed.
+
+For $n=8$ there are eighteen inclusion-maximal graphs with $\mu=1$: the fifteen $3$-trees with $18$ edges counted in [1], and $F_4$, $A_2$, $C_2$.
+
+\textbf{Tests of the inequalities.} Against the published ML degrees for $n\le8$: Theorem A in $19{,}611$ (graph, vertex) pairs with no violation and $2{,}773$ equalities with $\mu(G-v)>0$; Theorem B in $29{,}870$ (graph, edge) pairs with no violation and $27{,}375$ equalities; Proposition 3.5 in $2{,}703$ cases with no violation; the product bound of Theorem D for $936$ trilateration graphs, with equality for $2,5,18,88$ graphs for $n=5,\dots,8$. The trilateration graphs number $2,7,52,875,33{,}255$ for $n=5,\dots,9$; all are copious in the census, and those with $\mu=1$ are exactly the $1,2,5,15,58$ three-trees.
+
+\textbf{Errata in the published tables.} In \texttt{Data7.csv} of [2], rows $30$, $41$, $42$ are not copious graphs (rows $41$ and $42$ have $11$ edges, which violates [1, (20)]; row $30$ has a forced-zero edge), and three copious graphs are missing. In \texttt{Data8.csv}, row $1356$ repeats row $1082$ and one copious graph, with $15$ edges and $\mu\ge2$, is missing. Table 1 of [1] is correct.
+
+\textbf{Code and data.} The certificates, the checkers, the census and the recorded outputs are at \url{https://github.com/PhatDot1/graphical-scattering}.
+
+{\textbf{AI disclosure.} Under my direction, AI systems assisted with the arguments, developed the proofs, wrote the verification code and helped draft and check this paper. I take responsibility for its contents.\par}
+
+\section*{References}
+{\small
+\sloppy
+[1] B.~Betti, V.~Borovik, B.~Finkel, B.~Sturmfels, B.~Zacovic, \emph{Graphical scattering equations}, arXiv:2511.07316v3; Adv.\ Appl.\ Math.\ 183, article 103181.
+
+[2] B.~Betti, V.~Borovik, B.~Finkel, B.~Sturmfels, B.~Zacovic, \emph{Graphical scattering equations}, auxiliary material, Zenodo, version 2, doi:10.5281/zenodo.17629175 (all versions: doi:10.5281/zenodo.17546339).
+
+[3] F.~Cachazo, S.~He, E.~Y.~Yuan, \emph{Scattering of massless particles in arbitrary dimensions}, Phys.\ Rev.\ Lett.\ 113 (2014) 171601.
+
+[4] N.~Early, A.~Pfister, B.~Sturmfels, \emph{Minimal kinematics on $\mathcal M_{0,n}$}, Moduli 2 (2025) e11, arXiv:2402.03065.
+
+[5] A.~X.~Yang, \emph{Deletion-contraction properties of graphically stable spaces}, arXiv:2608.11487v2.
+
+[6] J.~Huh, \emph{The maximum likelihood degree of a very affine variety}, Compositio Math.\ 149 (2013) 1245--1266.
+
+[7] G.~Kalai, \emph{Hyperconnectivity of graphs}, Graphs Combin.\ 1 (1985) 65--79.
+
+[8] A.~Fry, \emph{Moduli spaces of rational graphically stable curves}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 179 (2025) 649--665, arXiv:2212.08157.
+
+[9] B.~Reinke, R.~Silversmith, \emph{Stable curves and chromatic polynomials}, arXiv:2411.17551.
+
+[10] C.~A.~Athanasiadis, \emph{Characteristic polynomials of subspace arrangements and finite fields}, Adv.\ Math.\ 122 (1996) 193--233.
+
+[11] P.~Orlik, H.~Terao, \emph{Arrangements of Hyperplanes}, Springer, 1992.
+
+[12] J.~Huh, \emph{Varieties with maximum likelihood degree one}, arXiv:1301.2732v4.
+
+[13] R.~Curran, E.~Cattani, \emph{Restriction of $A$-discriminants and dual defect toric varieties}, arXiv:math/0510615.
+
+[14] E.~Cattani, A.~Dickenstein, \emph{Non-splitting flags, iterated circuits, $\underline\sigma$-matrices and Cayley configurations}, arXiv:2105.00302v2.
+
+[15] K.~Furukawa, A.~Ito, \emph{A combinatorial description of dual defects of toric varieties}, arXiv:1605.05801.
+
+[16] S.~Keel, \emph{Intersection theory of moduli space of stable $n$-pointed curves of genus zero}, Trans. Amer. Math. Soc. 330 (1992), 545--574.
+
+[17] R.~Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Mathematics 52, Springer, 1977.
+
+[18] R.~Silversmith, \emph{Cross-ratio degrees and perfect matchings}, arXiv:2107.04572.
+
+[19] R.~Silversmith, \emph{Cross-ratio degrees and triangulations}, arXiv:2310.07377.
+
+[20] J.~Brakensiek, C.~Eur, M.~Larson, S.~Li, \emph{Kapranov degrees}, arXiv:2308.12285.
+
+}
+\end{document}

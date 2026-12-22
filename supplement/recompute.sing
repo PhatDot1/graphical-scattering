@@ -1,0 +1,151 @@
+// recompute.sing  --  Singular script.  NOT EXECUTED by its author (no Singular on the machine
+// where it was written); it has never been run and may need small syntax fixes.
+//
+// For the three claimed counterexamples to BBFSZ Conjecture 8.3 (arXiv:2511.07316) and each of
+// their 37 one-edge extensions: K-dimension (vdim) of
+//     Q[t,x] / ( numerators of dL_G/dx_i (i not in gauge),  x_a, x_b - 1, x_c,  1 - t*D ),
+// D = product of all x_i - x_j over pairs of finite points (Rabinowitsch trick = saturation),
+// for a random s in K_G; gauge x_a = 0, x_b = 1, x_c = infinity (terms with x_c dropped).
+// For generic s this number is the ML degree mu(G).
+// Expected (independent Giac computation, see RESULTS.md): 1 for F4, A2, C2; >= 2 for all 37
+// extensions.  s must be generic: small integers are often NOT generic, hence the large range.
+// Usage:   Singular -q < recompute.sing
+
+LIB "matrix.lib";
+int n = 8;
+intmat EF4[16][2] = 0,3, 0,4, 0,5, 0,6, 0,7, 1,3, 1,4, 1,5, 1,6, 2,3, 2,4, 2,5, 2,6, 3,4, 3,7, 4,7;
+intmat EA2[16][2] = 0,2, 0,3, 0,4, 0,6, 0,7, 1,2, 1,3, 1,4, 1,6, 1,7, 2,3, 2,4, 2,5, 3,4, 5,6, 5,7;
+intmat EC2[15][2] = 0,1, 0,2, 0,3, 0,4, 1,2, 1,3, 1,5, 2,4, 2,5, 3,6, 3,7, 4,6, 4,7, 5,6, 5,7;
+ring r0 = 0, z, dp;      // dummy base ring
+
+// E: m x 2 edge list (vertices 0..n-1), p: characteristic (0 = Q), gauge a,b,c.
+// returns intvec (vdim, simple) ; simple = 1 iff ideal + (Jacobian determinant) is the unit ideal
+proc mudeg(intmat E, int p, int a, int b, int c)
+{
+  def save = basering;
+  int n = 8; int m = nrows(E);
+  int i, j, k, e, q;
+  ring r = p, (t, x(0..7)), dp;
+  // random s in K_G = kernel of the vertex-edge incidence matrix
+  matrix M[n][m];
+  for (e = 1; e <= m; e++) { M[E[e,1]+1, e] = 1; M[E[e,2]+1, e] = 1; }
+  module K = syz(module(M));
+  matrix KK[m][ncols(K)] = K;
+  matrix W[n][n];            // W[i+1,j+1] = s_ij
+  intmat A[n][n];            // adjacency
+  int ok = 0;
+  while (ok == 0)
+  {
+    ok = 1;
+    matrix co[ncols(K)][1];
+    for (k = 1; k <= ncols(K); k++) { co[k,1] = random(1, 1000000); }
+    matrix sv = KK * co;
+    for (e = 1; e <= m; e++)
+    {
+      if (sv[e,1] == 0) { ok = 0; }
+      W[E[e,1]+1, E[e,2]+1] = sv[e,1]; W[E[e,2]+1, E[e,1]+1] = sv[e,1];
+      A[E[e,1]+1, E[e,2]+1] = 1;       A[E[e,2]+1, E[e,1]+1] = 1;
+    }
+    kill co; kill sv;
+  }
+  ideal I = x(a), x(b) - 1, x(c);
+  ideal F;                    // the n-3 cleared scattering equations
+  poly f, g;
+  intvec unk;
+  q = 0;
+  for (i = 0; i < n; i++)
+  {
+    if (i != a and i != b and i != c)
+    {
+      q++; unk[q] = i;
+      f = 0;
+      for (j = 0; j < n; j++)
+      {
+        if (A[i+1,j+1] == 1 and j != c)
+        {
+          g = W[i+1,j+1];
+          for (k = 0; k < n; k++)
+          {
+            if (A[i+1,k+1] == 1 and k != c and k != j) { g = g * (x(i) - x(k)); }
+          }
+          f = f + g;
+        }
+      }
+      F[q] = f;
+    }
+  }
+  poly D = 1;
+  for (i = 0; i < n; i++)
+  {
+    for (j = i + 1; j < n; j++)
+    {
+      if (i != c and j != c)
+      {
+        if (not ((i == a and j == b) or (i == b and j == a))) { D = D * (x(i) - x(j)); }
+      }
+    }
+  }
+  ideal J = I, F, 1 - t * D;
+  J = std(J);
+  int d = vdim(J);            // -1 if not zero-dimensional, 0 if J = (1)
+  matrix JJ[q][q];
+  for (i = 1; i <= q; i++) { for (j = 1; j <= q; j++) { JJ[i,j] = diff(F[i], x(unk[j])); } }
+  ideal J2 = J, det(JJ);
+  J2 = std(J2);
+  int simple = (vdim(J2) == 0);
+  setring save;
+  return(intvec(d, simple));
+}
+
+proc isedge(intmat E, int i, int j)
+{
+  int e;
+  for (e = 1; e <= nrows(E); e++)
+  {
+    if ((E[e,1] == i and E[e,2] == j) or (E[e,1] == j and E[e,2] == i)) { return(1); }
+  }
+  return(0);
+}
+
+proc runall(string name, intmat E, intvec primes, int trials)
+{
+  int n = 8; int m = nrows(E);
+  int i, j, e, pi, tr;
+  intvec res;
+  for (pi = 1; pi <= size(primes); pi++)
+  {
+    for (tr = 1; tr <= trials; tr++)
+    {
+      res = mudeg(E, primes[pi], 0, 1, 2);
+      printf("%s  edges=%s  char=%s  vdim=%s  simple=%s", name, m, primes[pi], res[1], res[2]);
+    }
+  }
+  for (i = 0; i < n; i++)
+  {
+    for (j = i + 1; j < n; j++)
+    {
+      if (isedge(E, i, j) == 0)
+      {
+        intmat E2[m+1][2];
+        for (e = 1; e <= m; e++) { E2[e,1] = E[e,1]; E2[e,2] = E[e,2]; }
+        E2[m+1,1] = i; E2[m+1,2] = j;
+        for (pi = 1; pi <= size(primes); pi++)
+        {
+          for (tr = 1; tr <= trials; tr++)
+          {
+            res = mudeg(E2, primes[pi], 0, 1, 2);
+            printf("%s+%s%s  edges=%s  char=%s  vdim=%s  simple=%s", name, i, j, m + 1, primes[pi], res[1], res[2]);
+          }
+        }
+        kill E2;
+      }
+    }
+  }
+}
+
+// characteristic 0 (= Q) may be slow; remove the 0 to run only modulo primes
+intvec primes = 32003, 1000003, 2147483629, 0;
+runall("F4", EF4, primes, 2);
+runall("A2", EA2, primes, 2);
+runall("C2", EC2, primes, 2);
+quit;

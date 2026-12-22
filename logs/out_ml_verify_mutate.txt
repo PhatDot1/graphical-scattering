@@ -1,0 +1,28 @@
+F_4      n=8 edges=16 (3n-6=18): PASS
+A_2      n=8 edges=16 (3n-6=18): PASS
+C_2      n=8 edges=15 (3n-6=18): PASS
+F_5      n=9 edges=19 (3n-6=21): PASS
+A_3      n=9 edges=19 (3n-6=21): PASS
+C_3      n=9 edges=18 (3n-6=21): PASS
+n9_001   n=9 edges=19 (3n-6=21): PASS
+n9_002   n=9 edges=19 (3n-6=21): PASS
+n9_003   n=9 edges=18 (3n-6=21): PASS
+n9_004   n=9 edges=19 (3n-6=21): PASS
+n9_005   n=9 edges=19 (3n-6=21): PASS
+n9_006   n=9 edges=19 (3n-6=21): PASS
+n9_007   n=9 edges=18 (3n-6=21): PASS
+n9_008   n=9 edges=19 (3n-6=21): PASS
+n9_009   n=9 edges=19 (3n-6=21): PASS
+n9_010   n=9 edges=19 (3n-6=21): PASS
+n9_011   n=9 edges=18 (3n-6=21): PASS
+n9_012   n=9 edges=19 (3n-6=21): PASS
+n9_013   n=9 edges=19 (3n-6=21): PASS
+   mutation weight changed               -> extension (0, 1) rejected
+   mutation coordinate changed           -> extension (0, 1) rejected
+   mutation prime changed                -> extension (0, 1) malformed
+   mutation equal points                 -> extension (0, 1) malformed
+   mutation extension missing            -> no certificate for extension (6, 7)
+   mutation elimination step dropped     -> elimination rejected
+   mutation edge added (n unchanged)     -> copious certificate rejected
+   mutation copious weight changed       -> copious certificate rejected
+ALL PASS

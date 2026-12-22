@@ -1,0 +1,8 @@
+n=9: graphs of minimum degree >= 3: 84245; records: 84245
+   copious (certified): 80263   mu>=2 (certified): 76764   mu=1: 3499   not copious (randomised, unchecked): 3982 {'coloop': 1000, 'Hessian': 2563, 'rank': 419}
+   not copious with a combinatorial proof (forced-zero edge or at most kappa+n-3 edges): 421 of 3982
+   mu=1 with elimination proof replayed: 3496; without proof in the record (see prove.py): [(208983, 18), (208998, 17), (209263, 19)]
+   mu=1 by number of edges: {15: 2, 16: 362, 17: 902, 18: 1113, 19: 769, 20: 293, 21: 58}
+   copious with >= 3n-5 = 22 edges: 30613; with a certified copious vertex deletion: 30613; with mu=1: 0
+   rejected records: 0 []
+PASS

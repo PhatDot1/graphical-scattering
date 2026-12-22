@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "ML degrees of graphical scattering equations: inequalities, 3-trees, joins, and minimal kinematics"
+authors:
+  - family-names: Loughran
+    given-names: "Patrick S J"
+version: "1.0.0"
+date-released: "2026-12-22"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+keywords:
+  - scattering equations
+  - maximum likelihood degree
+  - very affine variety
+  - 3-trees

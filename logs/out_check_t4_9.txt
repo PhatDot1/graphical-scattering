@@ -1,0 +1,11 @@
+exact n=5: 3 rows, trilateration 2, product bound equals mu in 2, violations so far 0
+exact n=6: 15 rows, trilateration 7, product bound equals mu in 5, violations so far 0
+exact n=7: 129 rows, trilateration 52, product bound equals mu in 18, violations so far 0
+exact n=8: 2328 rows, trilateration 875, product bound equals mu in 88, violations so far 0
+status n=5: {'copious': 3, 'copious dense': 1, 'tril': 2, 'tril dense': 1, 'tril mu1': 1}  [0s]
+status n=6: {'copious': 15, 'copious dense': 4, 'tril': 7, 'tril dense': 4, 'tril mu1': 2}  [0s]
+status n=7: {'copious': 129, 'copious dense': 35, 'tril': 52, 'tril dense': 34, 'tril mu1': 5}  [0s]
+status n=8: {'copious': 2328, 'copious dense': 691, 'tril': 875, 'tril dense': 640, 'tril mu1': 15}  [0s]
+status n=9: {'copious': 80263, 'copious dense': 30613, 'tril': 33255, 'tril dense': 27336, 'tril mu1': 58}  [21s]
+PASS
+exit 0

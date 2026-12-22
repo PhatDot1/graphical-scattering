@@ -1,0 +1,40 @@
+G17: 17 edges, dim K_G = 8
+   E: eliminate 4 (supported pairs to [1, 2, 7])  ->  vertices [0, 1, 2, 3, 5, 6, 7, 8], dim W = 8, support 0-3 0-6 0-7 0-8 1-2 1-5 1-6 1-7 1-8 2-5 2-6 2-7 2-8 3-6 3-7 3-8 5-7
+      E: eliminate 5 (supported pairs to [1, 2, 7])  ->  vertices [0, 1, 2, 3, 6, 7, 8], dim W = 6, support 0-3 0-6 0-7 0-8 1-2 1-6 1-7 1-8 2-6 2-7 2-8 3-6 3-7 3-8
+         D: hubs [6, 7, 8] separate the blocks [[0, 3], [1, 2]] (no supported pair between blocks: checked)
+          block [0, 3] + hubs: vertices [0, 3, 6, 7, 8], dim rho(W) = 4, support 0-3 0-6 0-7 0-8 3-6 3-7 3-8 6-7 7-8
+            E: eliminate 6 (supported pairs to [0, 3, 7])  ->  vertices [0, 3, 7, 8], dim W = 2, support 0-3 0-7 0-8 3-7 3-8 7-8
+               T: 4 vertices [0, 3, 7, 8], dim W = 2 != 0  =>  N <= 1
+          block [1, 2] + hubs: vertices [1, 2, 6, 7, 8], dim rho(W) = 4, support 1-2 1-6 1-7 1-8 2-6 2-7 2-8 6-7 7-8
+            E: eliminate 6 (supported pairs to [1, 2, 7])  ->  vertices [1, 2, 7, 8], dim W = 2, support 1-2 1-7 1-8 2-7 2-8 7-8
+               T: 4 vertices [1, 2, 7, 8], dim W = 2 != 0  =>  N <= 1
+   RESULT G17: N(G) <= 1 PROVED
+
+G18: 18 edges, dim K_G = 9
+   E: eliminate 1 (supported pairs to [4, 5, 6])  ->  vertices [0, 2, 3, 4, 5, 6, 7, 8], dim W = 9, support 0-3 0-6 0-7 0-8 2-4 2-5 2-6 3-6 3-7 3-8 4-5 4-6 4-7 4-8 5-6 5-7 5-8 6-8
+      E: eliminate 2 (supported pairs to [4, 5, 6])  ->  vertices [0, 3, 4, 5, 6, 7, 8], dim W = 7, support 0-3 0-6 0-7 0-8 3-6 3-7 3-8 4-5 4-6 4-7 4-8 5-6 5-7 5-8 6-8
+         D: hubs [6, 7, 8] separate the blocks [[0, 3], [4, 5]] (no supported pair between blocks: checked)
+          block [0, 3] + hubs: vertices [0, 3, 6, 7, 8], dim rho(W) = 4, support 0-3 0-6 0-7 0-8 3-6 3-7 3-8 6-7 6-8
+            E: eliminate 7 (supported pairs to [0, 3, 6])  ->  vertices [0, 3, 6, 8], dim W = 2, support 0-3 0-6 0-8 3-6 3-8 6-8
+               T: 4 vertices [0, 3, 6, 8], dim W = 2 != 0  =>  N <= 1
+          block [4, 5] + hubs: vertices [4, 5, 6, 7, 8], dim rho(W) = 4, support 4-5 4-6 4-7 4-8 5-6 5-7 5-8 6-7 6-8
+            E: eliminate 7 (supported pairs to [4, 5, 6])  ->  vertices [4, 5, 6, 8], dim W = 2, support 4-5 4-6 4-8 5-6 5-8 6-8
+               T: 4 vertices [4, 5, 6, 8], dim W = 2 != 0  =>  N <= 1
+   RESULT G18: N(G) <= 1 PROVED
+
+G19: 19 edges, dim K_G = 10
+   E: eliminate 4 (supported pairs to [1, 2, 8])  ->  vertices [0, 1, 2, 3, 5, 6, 7, 8], dim W = 10, support 0-3 0-6 0-7 0-8 1-2 1-5 1-6 1-7 1-8 2-5 2-6 2-7 2-8 3-6 3-7 3-8 5-8 6-8 7-8
+      E: eliminate 5 (supported pairs to [1, 2, 8])  ->  vertices [0, 1, 2, 3, 6, 7, 8], dim W = 8, support 0-3 0-6 0-7 0-8 1-2 1-6 1-7 1-8 2-6 2-7 2-8 3-6 3-7 3-8 6-8 7-8
+         D: hubs [6, 7, 8] separate the blocks [[0, 3], [1, 2]] (no supported pair between blocks: checked)
+          block [0, 3] + hubs: vertices [0, 3, 6, 7, 8], dim rho(W) = 4, support 0-3 0-6 0-7 0-8 3-6 3-7 3-8 6-8 7-8
+            E: eliminate 6 (supported pairs to [0, 3, 8])  ->  vertices [0, 3, 7, 8], dim W = 2, support 0-3 0-7 0-8 3-7 3-8 7-8
+               T: 4 vertices [0, 3, 7, 8], dim W = 2 != 0  =>  N <= 1
+          block [1, 2] + hubs: vertices [1, 2, 6, 7, 8], dim rho(W) = 4, support 1-2 1-6 1-7 1-8 2-6 2-7 2-8 6-8 7-8
+            E: eliminate 6 (supported pairs to [1, 2, 8])  ->  vertices [1, 2, 7, 8], dim W = 2, support 1-2 1-7 1-8 2-7 2-8 7-8
+               T: 4 vertices [1, 2, 7, 8], dim W = 2 != 0  =>  N <= 1
+   RESULT G19: N(G) <= 1 PROVED
+
+control octahedron (mu=2): not proved (as it must be)
+control K5 (mu=2): not proved (as it must be)
+control K6 (mu=6): not proved (as it must be)
+control K_{2,2,3}+2 edges = join(2K2, 3K1) with generic weights (N=4 expected): not proved (as it must be)

@@ -1,0 +1,32 @@
+n=5: graphs of minimum degree >= 3: 3; records: 3
+   copious (certified): 3   mu>=2 (certified): 1   mu=1: 2   not copious (randomised, unchecked): 0 {}
+   not copious with a combinatorial proof (forced-zero edge or at most kappa+n-3 edges): 0 of 0
+   mu=1 with elimination proof replayed: 2; without proof in the record (see prove.py): []
+   mu=1 by number of edges: {8: 1, 9: 1}
+   copious with >= 3n-5 = 10 edges: 1; with a certified copious vertex deletion: 1; with mu=1: 0
+   rejected records: 0 []
+PASS
+n=6: graphs of minimum degree >= 3: 19; records: 19
+   copious (certified): 15   mu>=2 (certified): 7   mu=1: 8   not copious (randomised, unchecked): 4 {'coloop': 1, 'Hessian': 2, 'rank': 1}
+   not copious with a combinatorial proof (forced-zero edge or at most kappa+n-3 edges): 2 of 4
+   mu=1 with elimination proof replayed: 8; without proof in the record (see prove.py): []
+   mu=1 by number of edges: {9: 1, 10: 2, 11: 3, 12: 2}
+   copious with >= 3n-5 = 13 edges: 4; with a certified copious vertex deletion: 4; with mu=1: 0
+   rejected records: 0 []
+PASS
+n=7: graphs of minimum degree >= 3: 150; records: 150
+   copious (certified): 129   mu>=2 (certified): 89   mu=1: 40   not copious (randomised, unchecked): 21 {'coloop': 6, 'rank': 5, 'Hessian': 10}
+   not copious with a combinatorial proof (forced-zero edge or at most kappa+n-3 edges): 7 of 21
+   mu=1 with elimination proof replayed: 40; without proof in the record (see prove.py): []
+   mu=1 by number of edges: {12: 10, 13: 14, 14: 11, 15: 5}
+   copious with >= 3n-5 = 16 edges: 35; with a certified copious vertex deletion: 35; with mu=1: 0
+   rejected records: 0 []
+PASS
+n=8: graphs of minimum degree >= 3: 2590; records: 2590
+   copious (certified): 2328   mu>=2 (certified): 1996   mu=1: 332   not copious (randomised, unchecked): 262 {'coloop': 69, 'Hessian': 145, 'rank': 48}
+   not copious with a combinatorial proof (forced-zero edge or at most kappa+n-3 edges): 56 of 262
+   mu=1 with elimination proof replayed: 332; without proof in the record (see prove.py): []
+   mu=1 by number of edges: {14: 52, 15: 109, 16: 104, 17: 52, 18: 15}
+   copious with >= 3n-5 = 19 edges: 691; with a certified copious vertex deletion: 691; with mu=1: 0
+   rejected records: 0 []
+PASS
